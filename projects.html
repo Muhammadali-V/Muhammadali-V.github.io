@@ -170,46 +170,161 @@
                 <a class="btn" href="https://youtu.be/PuHLJq71f1g" target="_blank" rel="noopener noreferrer">YouTube Demo Video</a>
               </div>
 
-              <details class="code-viewer">
-                <summary>Inspect the line calibration and recovery functions</summary>
-                <div class="code-panel">
-                  <div class="code-toolbar">
-                    <span>EV3 JavaScript // MakeCode</span>
-                    <button class="btn btn-ghost copy-button" type="button" data-copy-code>Copy code</button>
+              <section class="code-viewer ev3-code-showcase" data-code-showcase aria-label="EV3 pathway controller code showcase">
+                <header class="ev3-ide-topbar">
+                  <div class="ev3-window-dots" aria-hidden="true">
+                    <span class="ev3-window-dot ev3-window-dot-red"></span>
+                    <span class="ev3-window-dot ev3-window-dot-amber"></span>
+                    <span class="ev3-window-dot ev3-window-dot-green"></span>
                   </div>
-                  <pre><code id="ev3-code">function floorFraction(light, floorReading, lineReading) {
-  const span = lineReading - floorReading;
-  if (Math.abs(span) &lt; 0.001) return 0;
-  return Math.max(0, Math.min(1, (light - floorReading) / span));
+                  <div class="ev3-ide-file">
+                    <span class="ev3-file-name">ev3-pathway-controller.ts</span>
+                    <span class="ev3-ide-badge">MakeCode EV3 // JS</span>
+                  </div>
+                  <div class="ev3-ide-actions">
+                    <button class="ev3-control-button" type="button" data-code-expand aria-expanded="false" aria-controls="ev3-code-viewport">Expand</button>
+                    <button class="ev3-control-button ev3-copy-button" type="button" data-copy-code data-copy-label="Copy Code">Copy Code</button>
+                  </div>
+                </header>
+
+                <div class="ev3-port-bar" role="group" aria-label="EV3 hardware port telemetry">
+                  <div class="ev3-port-pill ev3-port-b"><span>PORT B</span><strong>Left Drive Motor</strong></div>
+                  <div class="ev3-port-pill ev3-port-c"><span>PORT C</span><strong>Right Drive Motor</strong></div>
+                  <div class="ev3-port-pill ev3-port-3"><span>PORT 3</span><strong>Reflected Light Sensor</strong></div>
+                  <div class="ev3-port-pill ev3-port-2"><span>PORT 2</span><strong>Yaw Gyro Sensor</strong></div>
+                </div>
+
+                <div class="ev3-spotlights" role="group" aria-label="Highlight code sections">
+                  <button class="ev3-spotlight-button" type="button" data-code-spotlight="all" aria-pressed="true">All Code</button>
+                  <button class="ev3-spotlight-button" type="button" data-code-spotlight="calibration" data-code-start="19" data-code-end="33" aria-pressed="false">1. Calibration</button>
+                  <button class="ev3-spotlight-button" type="button" data-code-spotlight="smoothing" data-code-start="36" data-code-end="44" aria-pressed="false">2. Light Smoothing</button>
+                  <button class="ev3-spotlight-button" type="button" data-code-spotlight="recovery" data-code-start="47" data-code-end="77" aria-pressed="false">3. Gyro Sweep Recovery</button>
+                  <button class="ev3-spotlight-button" type="button" data-code-spotlight="steering" data-code-start="80" data-code-end="117" aria-pressed="false">4. PD Steering Loop</button>
+                </div>
+
+                <div class="ev3-code-viewport" id="ev3-code-viewport" data-code-viewport tabindex="0" aria-label="Scrollable EV3 code with line numbers">
+                  <pre class="ev3-code-pre"><code id="ev3-code" data-code-output></code></pre>
+                </div>
+                <p class="copy-status ev3-copy-status" data-copy-status role="status" aria-live="polite"></p>
+
+                <script type="text/plain" data-code-source>// Autonomous LEGO MINDSTORMS EV3 Line-Following & Pathway Control (MakeCode JS)
+// Hardware: Left Motor = Port B | Right Motor = Port C | Color Sensor = Port 3 | Gyro = Port 2
+
+let lineLight = 12;          // Calibrated dark line reflected light (%)
+let floorLight = 68;         // Calibrated bright floor reflected light (%)
+let smoothedFraction = 0.5;  // Filtered light ratio (0.0 = line, 1.0 = floor)
+let lastError = 0;
+let lastTurnDir = 1;         // Remembers last turn direction for recovery sweep
+let running = true;
+
+// PD Controller & Dynamic Speed Constants
+const TARGET_EDGE = 0.50;
+const KP = 68;               // Proportional gain
+const KD = 26;               // Derivative gain (damps overshoot on curves)
+const MAX_SPEED = 55;        // Top straightaway power (%)
+const MIN_SPEED = 24;        // Minimum cornering power (%)
+const LOST_THRESHOLD = 0.90; // Floor fraction threshold triggering gyro sweep
+
+// 1. Hardware Calibration & Gyro Initialization
+function calibrateHardware(): void {
+    brick.clearScreen();
+    brick.showString("CALIBRATING SENSORS...", 1);
+    motors.largeBC.stop();
+    sensors.gyro2.reset();
+    control.pause(300);
+
+    let span = Math.max(10, floorLight - lineLight);
+    if (span < 10) {
+        lineLight = 12;
+        floorLight = 68;
+    }
+    brick.showString("GYRO 2 READY | PORT 3 OK", 2);
 }
 
-function recoverLine(lastTurnSign, sweepDegrees = 34) {
-  const direction = Math.sign(lastTurnSign) || 1;
+// 2. Light Normalization & Exponential Noise Smoothing
+function floorFraction(): number {
+    let raw = sensors.color3.reflectedLight();
+    let normalized = (raw - lineLight) / Math.max(1, floorLight - lineLight);
+    let clamped = Math.max(0, Math.min(1, normalized));
 
-  // Sweep toward the last known side, then reverse past the starting heading.
-  for (let phase = 0; phase &lt; 2; phase++) {
-    const turn = phase === 0 ? direction : -direction;
-    const phaseStart = gyro.angle();
-    const limit = phase === 0 ? sweepDegrees : sweepDegrees * 2;
+    // Smooth high-frequency sensor noise
+    smoothedFraction = 0.70 * smoothedFraction + 0.30 * clamped;
+    return smoothedFraction;
+}
 
-    while (!lineDetected() &amp;&amp; Math.abs(gyro.angle() - phaseStart) &lt; limit) {
-      drive(-turn * 12, turn * 12);
-      pause(10);
+// 3. Two-Phase Yaw Gyro Sweep Recovery for Sharp / Hairpin Turns
+function recoverLine(): void {
+    motors.largeBC.stop();
+    sensors.gyro2.reset();
+    // Phase 1: Sweep in the last active steering direction (up to 55 deg)
+    let sweepDir = lastTurnDir >= 0 ? 1 : -1;
+    while (running && Math.abs(sensors.gyro2.angle()) < 55) {
+        motors.largeB.run(26 * sweepDir);
+        motors.largeC.run(-26 * sweepDir);
+        if (floorFraction() < 0.75) {
+            motors.largeBC.stop();
+            lastError = 0;
+            return;
+        }
+        control.pause(10);
     }
 
-    if (lineDetected()) {
-      drive(0, 0);
-      return true;
+    // Phase 2: Sweep across opposite arc (up to 110 deg) to reacquire lost path
+    sensors.gyro2.reset();
+    while (running && Math.abs(sensors.gyro2.angle()) < 110) {
+        motors.largeB.run(-28 * sweepDir);
+        motors.largeC.run(28 * sweepDir);
+        if (floorFraction() < 0.75) {
+            motors.largeBC.stop();
+            lastError = 0;
+            return;
+        }
+        control.pause(10);
     }
-  }
 
-  drive(0, 0);
-  return false;
-}</code></pre>
-                  <p class="code-note">Uses the project’s existing <code>gyro</code>, <code>lineDetected()</code>, <code>drive()</code>, and <code>pause()</code> helpers. <code>floorFraction()</code> normalizes a color reading against calibrated floor and line values.</p>
-                  <p class="copy-status" data-copy-status aria-live="polite"></p>
-                </div>
-              </details>
+    motors.largeBC.stop();
+}
+
+
+// 4. Main Tracking Loop with Dynamic-Speed PD Steering & Safety Check
+calibrateHardware();
+
+forever(function () {
+    if (brick.buttonEnter.wasPressed()) {
+        running = false;
+        motors.largeBC.stop();
+        brick.showString("TRACKING STOPPED", 4);
+        return;
+    }
+    if (!running) {
+        return;
+    }
+    let fraction = floorFraction();
+
+    if (fraction >= LOST_THRESHOLD) {
+        recoverLine();
+        return;
+    }
+    let error = fraction - TARGET_EDGE;
+    let derivative = error - lastError;
+    lastError = error;
+    if (Math.abs(error) > 0.04) {
+        lastTurnDir = error > 0 ? 1 : -1;
+    }
+    let steering = KP * error + KD * derivative;
+
+    let sharpness = Math.min(1, Math.abs(error) * 2);
+    let baseSpeed = MAX_SPEED - sharpness * (MAX_SPEED - MIN_SPEED);
+
+    let leftPower = Math.max(-100, Math.min(100, baseSpeed + steering));
+    let rightPower = Math.max(-100, Math.min(100, baseSpeed - steering));
+
+    motors.largeB.run(leftPower);
+    motors.largeC.run(rightPower);
+
+    control.pause(10);
+});</script>
+              </section>
             </div>
           </article>
 
