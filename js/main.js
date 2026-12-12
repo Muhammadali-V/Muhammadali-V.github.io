@@ -69,6 +69,40 @@
     });
   }
 
+  document.querySelectorAll("[data-gallery]").forEach(function (gallery) {
+    var preview = gallery.querySelector("[data-gallery-preview]");
+    var caption = gallery.querySelector("[data-gallery-caption]");
+    var status = gallery.querySelector("[data-gallery-status]");
+    var thumbnails = gallery.querySelectorAll("[data-gallery-src]");
+
+    thumbnails.forEach(function (thumbnail) {
+      thumbnail.addEventListener("click", function () {
+        var source = thumbnail.getAttribute("data-gallery-src");
+        if (preview.getAttribute("src") === source) return;
+
+        thumbnails.forEach(function (button) {
+          button.setAttribute("aria-pressed", String(button === thumbnail));
+        });
+
+        preview.classList.add("is-changing");
+        preview.onload = function () {
+          preview.classList.remove("is-changing");
+          status.hidden = true;
+          status.textContent = "";
+        };
+        preview.onerror = function () {
+          preview.classList.remove("is-changing");
+          status.textContent = "Could not load photo: " + thumbnail.querySelector("span").textContent + ".";
+          status.hidden = false;
+        };
+
+        preview.alt = thumbnail.getAttribute("data-gallery-alt");
+        caption.textContent = thumbnail.querySelector("span").textContent;
+        preview.setAttribute("src", source);
+      });
+    });
+  });
+
   function copyText(text) {
     if (navigator.clipboard && window.isSecureContext) {
       return navigator.clipboard.writeText(text);
