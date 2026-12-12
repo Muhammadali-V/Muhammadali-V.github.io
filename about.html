@@ -142,7 +142,7 @@
             <div class="hud-progress">
               <div class="hud-label-row">
                 <span>Calibration progress</span>
-                <strong data-progress-label>0%</strong>
+                <strong data-progress-label aria-live="polite">0%</strong>
               </div>
               <div class="telemetry-progress" role="progressbar" aria-label="Resume calibration progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
                 <span data-progress-fill></span>
@@ -150,7 +150,7 @@
             </div>
             <div class="clearance-readout">
               <span class="hud-label">Clearance</span>
-              <span class="clearance-badge" data-clearance>Trainee</span>
+              <span class="clearance-badge" data-clearance aria-live="polite">Trainee</span>
             </div>
             <button class="btn quick-review" type="button" data-unlock-all>Unlock All (Quick Review Mode)</button>
           </section>
@@ -162,7 +162,7 @@
                   <p class="module-code">MODULE 01 // HARDWARE ENGINEERING</p>
                   <h3>Digital Logic Breadboard</h3>
                 </div>
-                <span class="module-status" data-module-status>Awaiting test</span>
+                <span class="module-status" data-module-status aria-live="polite">Awaiting test</span>
               </header>
               <p>Set the two inputs and inspect both gate outputs. Record the station after reviewing the live truth table.</p>
 
@@ -223,7 +223,7 @@
                   <p class="module-code">MODULE 02 // ROBOTICS</p>
                   <h3>EV3 Gyro &amp; PD Control Tuner</h3>
                 </div>
-                <span class="module-status" data-module-status>Awaiting test</span>
+                <span class="module-status" data-module-status aria-live="polite">Awaiting test</span>
               </header>
               <p>Adjust the normalized sensor reading to preview the steering correction and B/C motor response.</p>
               <div class="tuner-panel">
@@ -259,7 +259,7 @@
                   <p class="module-code">MODULE 03 // CS &amp; TEACHING</p>
                   <h3>Algorithmic Thruster</h3>
                 </div>
-                <span class="module-status" data-module-status>Awaiting answer</span>
+                <span class="module-status" data-module-status aria-live="polite">Awaiting answer</span>
               </header>
               <fieldset class="quiz">
                 <legend>A XOR gate receives A = 1 and B = 0. What is its output?</legend>
@@ -282,7 +282,7 @@
                   <p class="module-code">MODULE 04 // DISCIPLINE &amp; VISION</p>
                   <h3>Aerospace Trajectory</h3>
                 </div>
-                <span class="module-status" data-module-status>Milestone 1 of 3</span>
+                <span class="module-status" data-module-status aria-live="polite">Milestone 1 of 3</span>
               </header>
               <p>Move through the discipline and education milestones that inform my long-term direction.</p>
               <label class="range-label" for="trajectory-step">

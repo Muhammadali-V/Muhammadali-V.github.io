@@ -7,14 +7,24 @@ Individual portfolio for **SITE 1101: Principles of Information Systems (Fall 20
 ## Project structure
 
 ```text
-index.html          Home and introduction
-about.html          Education, activities, skills, and interactive resume
-projects.html       Individual engineering and outreach work
-css/styles.css      Shared theme, responsive layout, navigation, and footer
-css/gamified.css    Interactive resume console styles
-js/main.js          Theme, mobile navigation, active links, and scroll reveal
-js/gamified.js      Interactive resume console
-assets/images/      Custom SVG artwork and site icon
+index.html
+about.html
+projects.html
+css/
+  styles.css         Shared theme, responsive layout, navigation, and footer
+  gamified.css       Aerospace telemetry console styles
+js/
+  main.js            Theme, mobile navigation, active links, scroll reveal, and code copy
+  gamified.js        Resume simulations, calibration state, and dossier copy
+assets/images/
+  mark.svg
+  hero-telemetry.svg
+  channel-frame.svg
+  profile-avatar.svg
+  project1-logic-gates.svg
+  project2-hour-of-code.svg
+  project3-ev3-robot.svg
+  project4-python-tools.svg
 ```
 
 The site uses semantic HTML5, CSS3, and vanilla JavaScript. It has no build step or external runtime dependencies. Inter and JetBrains Mono are loaded from Google Fonts.
@@ -24,7 +34,9 @@ The site uses semantic HTML5, CSS3, and vanilla JavaScript. It has no build step
 - Deep obsidian, cyan, and emerald engineering telemetry design with dark and light themes
 - Theme preference saved in `localStorage`
 - Sticky responsive navigation, active-page highlight, and mobile menu
-- Education and activities timeline, categorized skills, and an interactive resume console on About
+- Education and activities timeline, categorized skills, and an interactive four-station aerospace resume console on About
+- XOR/NAND truth-table simulator, EV3 PD control tuner with gyro recovery warning, algorithm quiz, and aerospace milestone selector
+- Live 0–100% calibration progress, clearance rank, one-click Quick Review Mode, and copyable completion dossier
 - Individual project records, custom SVG illustrations, and a copyable EV3 code viewer
 - Shared repository and GitHub profile links in the footer
 
