@@ -11,6 +11,20 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
+    <style>
+      .hero-figure-profile {
+        aspect-ratio: 4 / 3;
+        padding: 0.45rem;
+      }
+
+      .hero-profile-photo {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+        border: 1px solid var(--line);
+      }
+    </style>
     <script>
       (function () {
         try {
@@ -69,9 +83,9 @@
             </div>
             <p class="hero-note">SITE 1101: Principles of Information Systems <span>·</span> Fall 2026</p>
           </div>
-          <figure class="hero-figure" data-animate>
-            <img src="assets/images/hero-telemetry.svg" width="640" height="480" alt="Telemetry display with an altitude trace, heading, and a locked link status.">
-            <figcaption class="kicker">TEL.DISP // Live frame</figcaption>
+          <figure class="hero-figure hero-figure-profile" data-animate>
+            <img class="hero-profile-photo" src="assets/images/photos/profile-photo.jpg" width="640" height="480" alt="Muhammadali Valiyev">
+            <figcaption class="kicker">My Profile Photo</figcaption>
           </figure>
         </section>
 

@@ -12,10 +12,10 @@ about.html
 projects.html
 css/
   styles.css         Shared theme, responsive layout, navigation, and footer
-  gamified.css       Aerospace telemetry console styles
+  gamified.css       Space arcade and gated resume styles
 js/
   main.js            Theme, mobile navigation, active links, scroll reveal, and code copy
-  gamified.js        Resume simulations, calibration state, and dossier copy
+  gamified.js        Canvas shooter, warp-gate mission, and resume unlock
 assets/images/
   mark.svg
   hero-telemetry.svg
@@ -43,9 +43,10 @@ The site uses semantic HTML5, CSS3, and vanilla JavaScript. It has no build step
 - Deep obsidian, cyan, and emerald engineering telemetry design with dark and light themes
 - Theme preference saved in `localStorage`
 - Sticky responsive navigation, active-page highlight, and mobile menu
-- Education and activities timeline, categorized skills, and an interactive four-station aerospace resume console on About
-- XOR/NAND truth-table simulator, EV3 PD control tuner with gyro recovery warning, algorithm quiz, and aerospace milestone selector
-- Live 0–100% calibration progress, clearance rank, one-click Quick Review Mode, and copyable completion dossier
+- Home hero profile photo and About portrait
+- Canvas space shooter on About with keyboard/touch controls, three alien types, shield health, collectible gems, and a warp gate
+- Resume sections remain hidden until the gate is reached; instructors can use Grader Quick-Unlock, and Replay Mission resets the game
+- Unlocked Education, Technical Skills, Leadership & Engineering Experience, and Aerospace Engineering Trajectory sections
 - Individual project records with switchable physical-photo galleries, a Project 4 SVG, and a copyable EV3 code viewer
 - Shared repository and GitHub profile links in the footer
 

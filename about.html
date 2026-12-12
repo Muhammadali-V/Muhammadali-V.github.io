@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="About Muhammadali Valiyev and the interactive gamified resume for SITE 1101.">
+    <meta name="description" content="Pilot a starfighter, collect six gems, and unlock Muhammadali Valiyev's engineering resume.">
     <meta name="theme-color" content="#0B0F17">
     <title>About — Muhammadali Valiyev</title>
     <link rel="icon" href="assets/images/mark.svg" type="image/svg+xml">
@@ -62,7 +62,7 @@
         <header class="page-head" data-animate>
           <p class="kicker"><span>SYS.ABOUT</span> Operator file</p>
           <h1>About</h1>
-          <p class="lede">I’m Muhammadali Valiyev, a first-year Computer Engineering student in Baku. I’m interested in the point where a physical system meets the software that controls it.</p>
+          <p class="lede">Collect six energy gems, evade the alien fleet, and fly through the warp gate to reveal my resume.</p>
         </header>
 
         <div class="about-layout">
@@ -72,249 +72,165 @@
           </figure>
 
           <div class="about-intro" data-animate>
-            <p class="kicker"><span>ID.01</span> First-year // Computer Engineering</p>
-            <h2>Hardware, software, and the space between them.</h2>
-            <p>I’m 18 and studying for a B.S. in Computer Engineering at ADA University in Baku, Azerbaijan. I graduated high school in 2026 after preparing through DİM, the Digital SAT, and IELTS Academic, where I earned a 6.5.</p>
-            <p>I enjoy making systems work end to end: wiring NOT, NAND, NOR, and XOR gates on a breadboard, then moving on to programming an EV3 robot that uses its gyro to follow a line and recover when it loses one. I also compete in ICPC Azerbaijan contests and keep building my problem-solving habits through practice.</p>
-            <p>Outside class, I have trained in judo, karate, and kickboxing. That practice taught me patience and discipline—both matter when a complex system takes careful debugging instead of a quick fix. In the long term, I want to pursue a Master’s degree in Aerospace Engineering.</p>
+            <p class="kicker"><span>MISSION</span> Resume access protocol</p>
+            <h2>Open the gate. Unlock the dossier.</h2>
+            <p>Pilot the starfighter, take down scouts, raiders, and heavy cruisers, and collect their gems. Once the warp gate powers up, steer into it to access the full resume below.</p>
+            <p>Use WASD or the arrow keys to maneuver and Space to fire. On a phone, use the touch controls beneath the flight deck.</p>
           </div>
         </div>
 
-        <section class="content-section" aria-labelledby="timeline-heading" data-animate>
-          <p class="kicker"><span>LOG.02</span> Background</p>
-          <h2 id="timeline-heading">Education &amp; activities</h2>
-          <ol class="timeline">
-            <li class="timeline-item">
-              <p class="timeline-date">2026 — Present</p>
-              <div>
-                <h3>ADA University · Baku, Azerbaijan</h3>
-                <p>First-year B.S. Computer Engineering student. Current course context: SITE 1101, Principles of Information Systems (Fall 2026).</p>
-              </div>
-            </li>
-            <li class="timeline-item">
-              <p class="timeline-date">2026</p>
-              <div>
-                <h3>High school graduation</h3>
-                <p>Completed high school after preparing through DİM, the Digital SAT, and IELTS Academic (6.5).</p>
-              </div>
-            </li>
-            <li class="timeline-item">
-              <p class="timeline-date">Ongoing</p>
-              <div>
-                <h3>ICPC Azerbaijan · Martial arts</h3>
-                <p>Compete in ICPC Azerbaijan contests and train in judo, karate, and kickboxing—two steady practices in persistence and self-discipline.</p>
-              </div>
-            </li>
-          </ol>
-        </section>
-
-        <section class="content-section" aria-labelledby="skills-heading" data-animate>
-          <p class="kicker"><span>SYS.03</span> Working toolkit</p>
-          <h2 id="skills-heading">Technical skills</h2>
-          <div class="skills-grid">
-            <article class="skill-card">
-              <h3>Programming</h3>
-              <ul><li>Python</li><li>JavaScript</li><li>Competitive programming practice</li></ul>
-            </article>
-            <article class="skill-card">
-              <h3>Hardware &amp; robotics</h3>
-              <ul><li>Breadboard digital logic</li><li>LEGO MINDSTORMS EV3</li><li>Color and gyro sensors</li></ul>
-            </article>
-            <article class="skill-card">
-              <h3>Control systems</h3>
-              <ul><li>PD steering control</li><li>Sensor filtering</li><li>Line recovery and testing</li></ul>
-            </article>
-            <article class="skill-card">
-              <h3>Tools &amp; communication</h3>
-              <ul><li>Visual Studio Code</li><li>Microsoft MakeCode</li><li>Technical video editing</li></ul>
-            </article>
-          </div>
-        </section>
-
-        <section id="telemetry-console" class="telemetry-console" aria-labelledby="telemetry-title">
-          <header class="telemetry-heading">
-            <p class="kicker"><span>VALIYEV-01</span> // Aerospace &amp; Systems Telemetry Console</p>
-            <h2 id="telemetry-title">Interactive engineering dossier</h2>
-            <p>Calibrate each station to unlock its project record. Quick Review Mode opens every record and the verified dossier in one step.</p>
+        <section id="telemetry-console" class="space-arcade" aria-labelledby="arcade-title">
+          <header class="arcade-heading">
+            <p class="kicker"><span>VALIYEV-01</span> // Aerospace &amp; Systems Telemetry</p>
+            <h2 id="arcade-title">Warp Gate: Resume Access</h2>
+            <p>Destroy alien ships, retrieve six gems, and fly into the open gate. Keep your shields intact.</p>
           </header>
 
-          <section class="telemetry-hud" aria-label="Calibration status">
-            <div class="hud-progress">
-              <div class="hud-label-row">
-                <span>Calibration progress</span>
-                <strong data-progress-label aria-live="polite">0%</strong>
+          <div class="game-shell">
+            <div class="game-hud" aria-label="Mission dashboard">
+              <div class="game-metrics">
+                <div class="game-metric">
+                  <span class="hud-label">Shields</span>
+                  <strong data-shield-count>3 / 3</strong>
+                </div>
+                <div class="game-metric">
+                  <span class="hud-label">Gems Collected</span>
+                  <strong><span data-gem-count>0</span> / 6</strong>
+                </div>
+                <div class="game-metric">
+                  <span class="hud-label">Wave</span>
+                  <strong data-wave-count>0 / 3</strong>
+                </div>
               </div>
-              <div class="telemetry-progress" role="progressbar" aria-label="Resume calibration progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-                <span data-progress-fill></span>
+              <button class="grader-unlock" type="button" data-grader-unlock>Grader Quick-Unlock</button>
+            </div>
+
+            <p class="gate-status" data-gate-status role="status" aria-live="polite">WARP GATE SEALED // COLLECT 6 GEMS</p>
+
+            <div class="canvas-frame">
+              <canvas id="space-canvas" width="900" height="600" tabindex="0" aria-label="Space shooter game. Move with WASD or arrow keys and shoot with Space. Collect six gems and fly through the gate at the top.">
+                This space-shooter requires a browser with HTML canvas support. Use Grader Quick-Unlock to open the resume.
+              </canvas>
+              <div class="game-overlay" data-game-overlay>
+                <p class="game-overlay-kicker" data-overlay-kicker>MISSION READY</p>
+                <h3 data-overlay-title>Collect six gems. Reach the warp gate.</h3>
+                <p data-overlay-copy>Auto-Fire is on. Dodge incoming fire and pilot through the gate once it opens.</p>
+                <div class="game-overlay-actions">
+                  <button class="btn" type="button" data-launch-mission>Launch Mission</button>
+                  <button class="btn" type="button" data-restart-mission hidden>Restart Mission</button>
+                </div>
+              </div>
+              <div class="access-banner" data-access-banner role="status" aria-live="assertive" hidden>
+                ACCESS GRANTED // RESUME UNLOCKED
               </div>
             </div>
-            <div class="clearance-readout">
-              <span class="hud-label">Clearance</span>
-              <span class="clearance-badge" data-clearance aria-live="polite">Trainee</span>
+
+            <div class="game-options">
+              <p class="game-status" data-game-status role="status" aria-live="polite">Controls: WASD / arrows to fly · Space to fire · Auto-Fire is enabled.</p>
+              <button class="auto-fire-toggle" type="button" data-auto-fire aria-pressed="true">Auto-Fire: ON</button>
             </div>
-            <button class="btn quick-review" type="button" data-unlock-all>Unlock All (Quick Review Mode)</button>
-          </section>
 
-          <div class="telemetry-modules">
-            <article class="telemetry-module" data-module="logic">
-              <header class="module-heading">
-                <div>
-                  <p class="module-code">MODULE 01 // HARDWARE ENGINEERING</p>
-                  <h3>Digital Logic Breadboard</h3>
-                </div>
-                <span class="module-status" data-module-status aria-live="polite">Awaiting test</span>
-              </header>
-              <p>Set the two inputs and inspect both gate outputs. Record the station after reviewing the live truth table.</p>
-
-              <div class="logic-console">
-                <div class="logic-controls">
-                  <div class="input-switch">
-                    <span>Input A</span>
-                    <button class="toggle-switch" type="button" role="switch" aria-checked="false" aria-label="Input A" data-input="a">
-                      <span aria-hidden="true"></span>
-                    </button>
-                    <output data-input-readout="a">0</output>
-                  </div>
-                  <div class="input-switch">
-                    <span>Input B</span>
-                    <button class="toggle-switch" type="button" role="switch" aria-checked="false" aria-label="Input B" data-input="b">
-                      <span aria-hidden="true"></span>
-                    </button>
-                    <output data-input-readout="b">0</output>
-                  </div>
-                  <fieldset class="gate-picker">
-                    <legend>Active gate</legend>
-                    <button type="button" class="gate-button" data-gate="xor" aria-pressed="true">XOR</button>
-                    <button type="button" class="gate-button" data-gate="nand" aria-pressed="false">NAND</button>
-                  </fieldset>
-                </div>
-
-                <div class="logic-output" aria-live="polite">
-                  <span class="hud-label" data-active-gate>XOR output</span>
-                  <span class="logic-result" data-logic-result>0</span>
-                  <span class="logic-led" data-logic-led role="img" aria-label="Output low; LED off"></span>
-                  <span class="logic-led-label" data-led-label>LED OFF</span>
-                </div>
-
-                <div class="truth-table-wrap">
-                  <table class="truth-table">
-                    <caption>Two-input truth table</caption>
-                    <thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">XOR</th><th scope="col">NAND</th></tr></thead>
-                    <tbody>
-                      <tr data-truth-row="00"><th scope="row">0</th><td>0</td><td data-truth="xor-00">0</td><td data-truth="nand-00">1</td></tr>
-                      <tr data-truth-row="01"><th scope="row">0</th><td>1</td><td data-truth="xor-01">1</td><td data-truth="nand-01">1</td></tr>
-                      <tr data-truth-row="10"><th scope="row">1</th><td>0</td><td data-truth="xor-10">1</td><td data-truth="nand-10">1</td></tr>
-                      <tr data-truth-row="11"><th scope="row">1</th><td>1</td><td data-truth="xor-11">0</td><td data-truth="nand-11">0</td></tr>
-                    </tbody>
-                  </table>
-                </div>
+            <div class="touch-controls" aria-label="Touch flight controls">
+              <div class="direction-pad" aria-label="Move the starfighter">
+                <button type="button" data-control="up" aria-label="Move up"><span aria-hidden="true">▲</span></button>
+                <button type="button" data-control="left" aria-label="Move left"><span aria-hidden="true">◀</span></button>
+                <button type="button" data-control="down" aria-label="Move down"><span aria-hidden="true">▼</span></button>
+                <button type="button" data-control="right" aria-label="Move right"><span aria-hidden="true">▶</span></button>
               </div>
-              <button class="btn module-action" type="button" data-complete-module="logic">Validate truth tables &amp; log bench test</button>
-              <div class="module-record" data-module-record="logic" hidden>
-                <p class="record-label">RECORD UNLOCKED // ADA UNIVERSITY</p>
-                <p>At ADA University, I constructed and tested physical NOT, NAND, NOR, and XOR breadboard circuits, then recorded voiceovers for the NOT and XOR builds and edited the eight-minute technical demo video.</p>
-                <a href="https://www.youtube.com/watch?v=uUE0sUwJ3NE" target="_blank" rel="noopener noreferrer">Watch the digital logic demo</a>
-              </div>
-            </article>
-
-            <article class="telemetry-module" data-module="robotics">
-              <header class="module-heading">
-                <div>
-                  <p class="module-code">MODULE 02 // ROBOTICS</p>
-                  <h3>EV3 Gyro &amp; PD Control Tuner</h3>
-                </div>
-                <span class="module-status" data-module-status aria-live="polite">Awaiting test</span>
-              </header>
-              <p>Adjust the normalized sensor reading to preview the steering correction and B/C motor response.</p>
-              <div class="tuner-panel">
-                <label class="range-label" for="floor-fraction">
-                  <span>floorFraction</span>
-                  <output for="floor-fraction" data-fraction-readout>0.18</output>
-                </label>
-                <input id="floor-fraction" class="telemetry-range" type="range" min="0" max="1" step="0.01" value="0.18" data-floor-fraction>
-                <div class="range-scale"><span>0.00 // on line</span><span>1.00 // on floor</span></div>
-                <p class="recovery-warning" data-recovery-warning role="status" hidden>LINE LOST // recoverLine() yaw gyro sweep mode active</p>
-
-                <dl class="tuner-readouts">
-                  <div><dt>PD correction</dt><dd data-pd-correction>0</dd></div>
-                  <div><dt>Left Motor (Port B)</dt><dd><span data-left-speed>40</span><span class="speed-unit">%</span></dd></div>
-                  <div><dt>Right Motor (Port C)</dt><dd><span data-right-speed>40</span><span class="speed-unit">%</span></dd></div>
-                </dl>
-                <div class="motor-bars" aria-hidden="true">
-                  <span class="motor-bar" data-left-bar></span>
-                  <span class="motor-bar" data-right-bar></span>
-                </div>
-              </div>
-              <button class="btn module-action" type="button" data-complete-module="robotics">Confirm control-loop test</button>
-              <div class="module-record" data-module-record="robotics" hidden>
-                <p class="record-label">CONTROL LOOP UNLOCKED // MAKECODE EV3</p>
-                <p>I programmed Ports B and C drive motors, a downward-facing Port 3 color sensor, and a Port 2 yaw gyro. The controller combines an exponential low-pass filter, PD steering, adaptive corner speed, and a two-phase gyro sweep for hairpin line recovery.</p>
-                <a href="https://youtu.be/PuHLJq71f1g" target="_blank" rel="noopener noreferrer">Watch the EV3 line-following run</a>
-              </div>
-            </article>
-
-            <article class="telemetry-module" data-module="algorithm">
-              <header class="module-heading">
-                <div>
-                  <p class="module-code">MODULE 03 // CS &amp; TEACHING</p>
-                  <h3>Algorithmic Thruster</h3>
-                </div>
-                <span class="module-status" data-module-status aria-live="polite">Awaiting answer</span>
-              </header>
-              <fieldset class="quiz">
-                <legend>A XOR gate receives A = 1 and B = 0. What is its output?</legend>
-                <div class="quiz-options">
-                  <button class="quiz-answer" type="button" data-answer="0">0</button>
-                  <button class="quiz-answer" type="button" data-answer="1">1</button>
-                </div>
-                <p class="quiz-feedback" data-quiz-feedback role="status" aria-live="polite">Choose an output to check your reasoning.</p>
-              </fieldset>
-              <div class="module-record" data-module-record="algorithm" hidden>
-                <p class="record-label">ALGORITHM RECORD UNLOCKED</p>
-                <p>I practice competitive programming for ICPC Azerbaijan contests and built Python study automation for spaced-repetition vocabulary decks with IPA phonetics and collocations. I also taught algorithmic thinking, opponent counter-strategies, and AI basics to 10 students at Baku Math Oriented School ("Ülvi Bünyədzadə" 7) using Microsoft MakeCode.</p>
-                <a href="https://youtu.be/fXnwYJ5vvPM" target="_blank" rel="noopener noreferrer">Watch the Hour of Code showcase</a>
-              </div>
-            </article>
-
-            <article class="telemetry-module" data-module="trajectory">
-              <header class="module-heading">
-                <div>
-                  <p class="module-code">MODULE 04 // DISCIPLINE &amp; VISION</p>
-                  <h3>Aerospace Trajectory</h3>
-                </div>
-                <span class="module-status" data-module-status aria-live="polite">Milestone 1 of 3</span>
-              </header>
-              <p>Move through the discipline and education milestones that inform my long-term direction.</p>
-              <label class="range-label" for="trajectory-step">
-                <span>Trajectory milestone</span>
-                <output for="trajectory-step" data-trajectory-count>1 / 3</output>
-              </label>
-              <input id="trajectory-step" class="telemetry-range" type="range" min="0" max="2" step="1" value="0" data-trajectory-step>
-              <ol class="trajectory-stops" aria-label="Trajectory milestones">
-                <li data-trajectory-stop="0" aria-current="step">Martial arts</li>
-                <li data-trajectory-stop="1">B.S. Computer Engineering</li>
-                <li data-trajectory-stop="2">M.S. Aerospace Engineering</li>
-              </ol>
-              <div class="trajectory-readout" aria-live="polite">
-                <p class="record-label" data-trajectory-label>MILESTONE 01 // DISCIPLINE</p>
-                <p data-trajectory-description>Judo, karate, and kickboxing taught me steady practice and persistence—habits I bring to debugging complex systems.</p>
-              </div>
-              <div class="module-record" data-module-record="trajectory" hidden>
-                <p class="record-label">TRAJECTORY LOCKED // LONG-TERM GOAL</p>
-                <p>I am studying for a B.S. in Computer Engineering at ADA University in Baku. My long-term goal is to pursue a Master’s degree in Aerospace Engineering.</p>
-              </div>
-            </article>
+              <button class="touch-fire" type="button" data-control="fire">Fire</button>
+            </div>
           </div>
 
-          <article class="dossier-card" data-dossier hidden aria-labelledby="dossier-title">
+          <p class="mission-note">Scout drones have 1 HP, weaving raiders have 2 HP, and heavy cruisers have 3 HP and fire back. Each destroyed alien drops a gem.</p>
+        </section>
+
+        <section class="resume-sections" id="resume-sections" data-resume-lock aria-labelledby="resume-title" aria-hidden="true" hidden inert>
+          <header class="resume-heading">
             <div>
-              <p class="record-label">COMPLETION REWARD // 100% CALIBRATED</p>
-              <h3 id="dossier-title">Muhammadali Valiyev — Verified Engineering Dossier</h3>
-              <p>Four telemetry stations calibrated. Hardware, robotics, algorithms, and aerospace trajectory records unlocked.</p>
+              <p class="kicker"><span>ACCESS GRANTED</span> VALIYEV-01 // RESUME</p>
+              <h2 id="resume-title">Muhammadali Valiyev — Engineering Resume</h2>
             </div>
-            <button class="btn btn-ghost" type="button" data-copy-dossier>Copy dossier</button>
-            <p class="dossier-copy-status" data-dossier-status role="status" aria-live="polite"></p>
-          </article>
+            <button class="btn btn-ghost" type="button" data-replay-mission>Replay Mission</button>
+          </header>
+
+          <div class="resume-grid">
+            <section class="resume-section" aria-labelledby="education-title">
+              <p class="module-code">01 // EDUCATION</p>
+              <h3 id="education-title">Education</h3>
+              <ol class="resume-timeline">
+                <li>
+                  <span class="resume-date">2026 — Present</span>
+                  <div>
+                    <h4>ADA University · Baku, Azerbaijan</h4>
+                    <p>First-year B.S. Computer Engineering student. Current course context: SITE 1101, Principles of Information Systems (Fall 2026).</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="resume-date">2026</span>
+                  <div>
+                    <h4>High school graduation</h4>
+                    <p>Graduated after preparing through DİM, the Digital SAT, and IELTS Academic (6.5).</p>
+                  </div>
+                </li>
+              </ol>
+            </section>
+
+            <section class="resume-section" aria-labelledby="resume-skills-title">
+              <p class="module-code">02 // CAPABILITIES</p>
+              <h3 id="resume-skills-title">Technical Skills</h3>
+              <div class="resume-skills">
+                <div><h4>Programming</h4><p>Python, JavaScript, and competitive programming practice</p></div>
+                <div><h4>Hardware &amp; robotics</h4><p>Breadboard digital logic, LEGO MINDSTORMS EV3, color and gyro sensors</p></div>
+                <div><h4>Control systems</h4><p>PD steering, sensor filtering, adaptive speed, and line recovery</p></div>
+                <div><h4>Tools &amp; communication</h4><p>Visual Studio Code, Microsoft MakeCode, technical video editing</p></div>
+              </div>
+            </section>
+
+            <section class="resume-section resume-section-wide" aria-labelledby="experience-title">
+              <p class="module-code">03 // LEADERSHIP &amp; BUILDS</p>
+              <h3 id="experience-title">Leadership &amp; Engineering Experience</h3>
+              <div class="experience-grid">
+                <article class="experience-card">
+                  <h4>Hour of Code Outreach · Baku</h4>
+                  <p>Taught algorithmic thinking, opponent counter-strategies, and AI basics through Microsoft MakeCode to 10 students at Baku Math Oriented School ("Ülvi Bünyədzadə" 7).</p>
+                  <a href="https://youtu.be/fXnwYJ5vvPM" target="_blank" rel="noopener noreferrer">Watch the showcase video</a>
+                </article>
+                <article class="experience-card">
+                  <h4>Digital Logic Breadboard</h4>
+                  <p>Constructed and tested physical NOT, NAND, NOR, and XOR circuits at ADA University; recorded voiceovers for NOT and XOR and edited the eight-minute technical demo video.</p>
+                  <a href="https://www.youtube.com/watch?v=uUE0sUwJ3NE" target="_blank" rel="noopener noreferrer">Watch the technical demo</a>
+                </article>
+                <article class="experience-card">
+                  <h4>Autonomous EV3 Robotics</h4>
+                  <p>Built a line-following control loop with filtered color-sensor readings, PD steering, adaptive corner speed, and two-phase gyro recovery.</p>
+                  <a href="https://youtu.be/PuHLJq71f1g" target="_blank" rel="noopener noreferrer">Watch the robot run</a>
+                </article>
+                <article class="experience-card">
+                  <h4>ICPC Practice &amp; Python Study Tools</h4>
+                  <p>Practice competitive programming for ICPC Azerbaijan contests and build Python spaced-repetition vocabulary decks with IPA phonetics and collocations.</p>
+                </article>
+              </div>
+            </section>
+
+            <section class="resume-section resume-section-wide" aria-labelledby="trajectory-title">
+              <p class="module-code">04 // LONG-TERM DIRECTION</p>
+              <h3 id="trajectory-title">Aerospace Engineering Trajectory</h3>
+              <ol class="resume-trajectory">
+                <li>
+                  <span class="trajectory-index">01</span>
+                  <div><h4>Martial Arts Discipline</h4><p>Judo, karate, and kickboxing built my patience and persistence.</p></div>
+                </li>
+                <li>
+                  <span class="trajectory-index">02</span>
+                  <div><h4>B.S. Computer Engineering</h4><p>My current degree at ADA University in Baku, Azerbaijan.</p></div>
+                </li>
+                <li>
+                  <span class="trajectory-index">03</span>
+                  <div><h4>M.S. Aerospace Engineering</h4><p>My long-term goal: continue from computing systems into aerospace engineering.</p></div>
+                </li>
+              </ol>
+            </section>
+          </div>
         </section>
       </div>
     </main>
