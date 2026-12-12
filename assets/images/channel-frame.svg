@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none" role="img" aria-label="Project channel frame">
+  <rect width="640" height="360" rx="16" fill="#0B0F17"/>
+  <rect x="1" y="1" width="638" height="358" rx="15" stroke="#38BDF8" stroke-opacity="0.4"/>
+  <g stroke="#38BDF8" stroke-opacity="0.18">
+    <path d="M32 70H608M32 130H608M32 190H608M32 250H608"/>
+    <path d="M80 36V300M180 36V300M280 36V300M380 36V300M480 36V300M580 36V300"/>
+  </g>
+  <path d="M48 250 L140 210 L220 228 L320 140 L410 168 L520 96 L592 112" stroke="#38BDF8" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="320" cy="140" r="5" fill="#10B981"/>
+  <text x="36" y="40" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="13" letter-spacing="2">CHANNEL // STANDBY</text>
+  <text x="430" y="40" fill="#10B981" font-family="ui-monospace, monospace" font-size="13">SIGNAL READY</text>
+  <text x="36" y="328" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="13">PROJECT RECORD NOT YET UPLINKED</text>
+</svg>

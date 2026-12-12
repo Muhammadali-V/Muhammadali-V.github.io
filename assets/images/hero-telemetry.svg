@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" fill="none" role="img" aria-label="Aerospace telemetry display">
+  <rect width="640" height="480" rx="18" fill="#0B0F17"/>
+  <rect x="1" y="1" width="638" height="478" rx="17" stroke="#38BDF8" stroke-opacity="0.45"/>
+  <g stroke="#38BDF8" stroke-opacity="0.16">
+    <path d="M40 80H600M40 140H600M40 200H600M40 260H600M40 320H600M40 380H600"/>
+    <path d="M80 48V420M160 48V420M240 48V420M320 48V420M400 48V420M480 48V420M560 48V420"/>
+  </g>
+  <path d="M28 28H52M28 28V52M612 28H588M612 28V52M28 452H52M28 452V428M612 452H588M612 452V428" stroke="#10B981" stroke-width="1.5"/>
+  <text x="48" y="72" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="13" letter-spacing="2">ALTITUDE TRACE</text>
+  <text x="470" y="72" fill="#10B981" font-family="ui-monospace, monospace" font-size="13" letter-spacing="1.5">NOMINAL</text>
+  <path d="M64 360 C120 360 140 300 180 286 C230 268 250 210 300 188 C350 166 370 150 410 132 C460 108 500 96 576 84" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="410" cy="132" r="5" fill="#10B981"/>
+  <circle cx="410" cy="132" r="11" stroke="#10B981" stroke-opacity="0.7"/>
+  <text x="424" y="128" fill="#F1F5F9" font-family="ui-monospace, monospace" font-size="12">T+ 04:12</text>
+  <g fill="#94A3B8" font-family="ui-monospace, monospace" font-size="12">
+    <text x="48" y="420">VEL  1.84 km/s</text>
+    <text x="220" y="420">HDG  042</text>
+    <text x="360" y="420">LAT  41.3 N</text>
+    <text x="500" y="420">LINK  LOCK</text>
+  </g>
+</svg>
