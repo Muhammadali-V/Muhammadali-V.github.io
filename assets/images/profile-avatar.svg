@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 560" fill="none" role="img" aria-labelledby="title description">
+  <title id="title">Muhammadali Valiyev — technical profile illustration</title>
+  <desc id="description">An abstract profile silhouette built from telemetry lines, circuit traces, and a cyan-and-emerald engineering grid.</desc>
+  <defs>
+    <linearGradient id="panel" x1="42" y1="28" x2="432" y2="530" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#121826"/>
+      <stop offset="1" stop-color="#0B0F17"/>
+    </linearGradient>
+    <linearGradient id="silhouette" x1="178" y1="116" x2="312" y2="430" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#38BDF8" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#10B981" stop-opacity=".08"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="560" rx="18" fill="url(#panel)"/>
+  <rect x="1" y="1" width="478" height="558" rx="17" stroke="#38BDF8" stroke-opacity=".45"/>
+  <g stroke="#38BDF8" stroke-opacity=".12">
+    <path d="M32 80h416M32 140h416M32 200h416M32 260h416M32 320h416M32 380h416M32 440h416"/>
+    <path d="M80 32v496M140 32v496M200 32v496M260 32v496M320 32v496M380 32v496"/>
+  </g>
+  <path d="M28 28h28M28 28v28M452 28h-28M452 28v28M28 532h28M28 532v-28M452 532h-28M452 532v-28" stroke="#10B981" stroke-width="1.5"/>
+  <text x="40" y="66" fill="#38BDF8" font-family="ui-monospace,monospace" font-size="12" letter-spacing="2">PROFILE // MV-01</text>
+  <circle cx="240" cy="228" r="118" stroke="#38BDF8" stroke-opacity=".35"/>
+  <circle cx="240" cy="228" r="99" stroke="#10B981" stroke-opacity=".38" stroke-dasharray="3 7"/>
+  <path d="M240 110v30m0 176v30m-118-118h30m176 0h30" stroke="#38BDF8" stroke-opacity=".7"/>
+  <path d="M171 214c0-42 29-72 69-72s69 30 69 72v20c0 20-8 39-22 53l-17 17v25h-60v-25l-17-17c-14-14-22-33-22-53v-20Z" fill="url(#silhouette)" stroke="#38BDF8" stroke-width="2"/>
+  <path d="M182 219c15 8 31 12 48 12 25 0 47-8 67-23M186 246c18 11 35 16 54 16 23 0 43-7 61-20M206 280h68" stroke="#10B981" stroke-opacity=".8"/>
+  <path d="M147 434c9-52 40-79 93-79s84 27 93 79" fill="#10151F" stroke="#38BDF8" stroke-width="2"/>
+  <path d="M188 393h104M176 415h128" stroke="#10B981" stroke-opacity=".65"/>
+  <circle cx="171" cy="214" r="4" fill="#10B981"/>
+  <circle cx="309" cy="214" r="4" fill="#10B981"/>
+  <text x="40" y="478" fill="#F1F5F9" font-family="ui-monospace,monospace" font-size="18" letter-spacing="1">MUHAMMADALI VALIYEV</text>
+  <text x="40" y="506" fill="#94A3B8" font-family="ui-monospace,monospace" font-size="12" letter-spacing="1.5">COMPUTER ENGINEERING // BAKU</text>
+  <path d="M40 526h400" stroke="#38BDF8" stroke-opacity=".35"/>
+  <path d="M40 526h138" stroke="#10B981" stroke-width="2"/>
+</svg>

@@ -62,33 +62,76 @@
         <header class="page-head" data-animate>
           <p class="kicker"><span>SYS.ABOUT</span> Operator file</p>
           <h1>About</h1>
-          <p class="lede">A short identity frame for Muhammadali Valiyev, plus the interactive resume console. Module copy beyond the course identity is staged and ready to fill.</p>
+          <p class="lede">I’m Muhammadali Valiyev, a first-year Computer Engineering student in Baku. I’m interested in the point where a physical system meets the software that controls it.</p>
         </header>
 
         <div class="about-layout">
           <figure class="portrait-frame" data-animate>
-            <img src="assets/images/portrait-placeholder.svg" width="480" height="560" alt="Portrait placeholder: a framed standby display with a reticle, waiting for a photograph.">
-            <figcaption class="kicker">IMG.01 // Portrait channel</figcaption>
+            <img src="assets/images/profile-avatar.svg" width="480" height="560" alt="Technical portrait illustration of Muhammadali Valiyev, framed by engineering telemetry.">
+            <figcaption class="kicker">IMG.01 // Operator profile</figcaption>
           </figure>
 
-          <section class="console" data-console data-animate aria-labelledby="console-title">
-            <div class="console-bar">
-              <span>Resume.sys</span>
-              <span class="console-status" data-console-status>Standby</span>
-            </div>
-            <h2 id="console-title" class="sr-only">Interactive resume</h2>
-            <div class="console-body">
-              <ol class="console-modules" data-console-modules></ol>
-              <div class="console-readout" id="console-readout" data-console-readout aria-live="polite">
-                <p>Muhammadali Valiyev — SITE 1101, Fall 2026. JavaScript runs the module selector.</p>
-              </div>
-            </div>
-            <div class="console-meter">
-              <span data-console-index>01 / 04</span>
-              <div class="meter" aria-hidden="true"><span data-console-meter></span></div>
-            </div>
-          </section>
+          <div class="about-intro" data-animate>
+            <p class="kicker"><span>ID.01</span> First-year // Computer Engineering</p>
+            <h2>Hardware, software, and the space between them.</h2>
+            <p>I’m 18 and studying for a B.S. in Computer Engineering at ADA University in Baku, Azerbaijan. I graduated high school in 2026 after preparing through DİM, the Digital SAT, and IELTS Academic, where I earned a 6.5.</p>
+            <p>I enjoy making systems work end to end: wiring NOT, NAND, NOR, and XOR gates on a breadboard, then moving on to programming an EV3 robot that uses its gyro to follow a line and recover when it loses one. I also compete in ICPC Azerbaijan contests and keep building my problem-solving habits through practice.</p>
+            <p>Outside class, I have trained in judo, karate, and kickboxing. That practice taught me patience and discipline—both matter when a complex system takes careful debugging instead of a quick fix. In the long term, I want to pursue a Master’s degree in Aerospace Engineering.</p>
+          </div>
         </div>
+
+        <section class="content-section" aria-labelledby="timeline-heading" data-animate>
+          <p class="kicker"><span>LOG.02</span> Background</p>
+          <h2 id="timeline-heading">Education &amp; activities</h2>
+          <ol class="timeline">
+            <li class="timeline-item">
+              <p class="timeline-date">2026 — Present</p>
+              <div>
+                <h3>ADA University · Baku, Azerbaijan</h3>
+                <p>First-year B.S. Computer Engineering student. Current course context: SITE 1101, Principles of Information Systems (Fall 2026).</p>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <p class="timeline-date">2026</p>
+              <div>
+                <h3>High school graduation</h3>
+                <p>Completed high school after preparing through DİM, the Digital SAT, and IELTS Academic (6.5).</p>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <p class="timeline-date">Ongoing</p>
+              <div>
+                <h3>ICPC Azerbaijan · Martial arts</h3>
+                <p>Compete in ICPC Azerbaijan contests and train in judo, karate, and kickboxing—two steady practices in persistence and self-discipline.</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <section class="content-section" aria-labelledby="skills-heading" data-animate>
+          <p class="kicker"><span>SYS.03</span> Working toolkit</p>
+          <h2 id="skills-heading">Technical skills</h2>
+          <div class="skills-grid">
+            <article class="skill-card">
+              <h3>Programming</h3>
+              <ul><li>Python</li><li>JavaScript</li><li>Competitive programming practice</li></ul>
+            </article>
+            <article class="skill-card">
+              <h3>Hardware &amp; robotics</h3>
+              <ul><li>Breadboard digital logic</li><li>LEGO MINDSTORMS EV3</li><li>Color and gyro sensors</li></ul>
+            </article>
+            <article class="skill-card">
+              <h3>Control systems</h3>
+              <ul><li>PD steering control</li><li>Sensor filtering</li><li>Line recovery and testing</li></ul>
+            </article>
+            <article class="skill-card">
+              <h3>Tools &amp; communication</h3>
+              <ul><li>Visual Studio Code</li><li>Microsoft MakeCode</li><li>Technical video editing</li></ul>
+            </article>
+          </div>
+        </section>
+
+        <section id="telemetry-console"></section>
       </div>
     </main>
 

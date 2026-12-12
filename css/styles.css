@@ -368,9 +368,101 @@ main {
   margin-top: 1.5rem;
 }
 
+.hero-note {
+  margin: 1.2rem 0 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+}
+
+.hero-note span {
+  padding-inline: 0.3rem;
+  color: var(--accent-2);
+}
+
 .page-head {
   margin-bottom: 2.25rem;
   max-width: 42rem;
+}
+
+.about-intro p:not(.kicker) {
+  color: var(--muted);
+}
+
+.content-section {
+  margin-top: 4rem;
+}
+
+.timeline {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0 0 0 1.4rem;
+  border-left: 1px solid var(--line);
+}
+
+.timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(8rem, 0.35fr) 1fr;
+  gap: 1rem 1.5rem;
+  padding: 0 0 1.8rem 1.2rem;
+}
+
+.timeline-item::before {
+  position: absolute;
+  top: 0.35rem;
+  left: -1.7rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border: 1px solid var(--accent-2);
+  border-radius: 50%;
+  background: var(--bg);
+  content: "";
+}
+
+.timeline-date {
+  margin: 0;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.timeline-item h3 {
+  margin-bottom: 0.4rem;
+}
+
+.timeline-item div p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.skill-card {
+  padding: 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.skill-card h3 {
+  color: var(--accent);
+}
+
+.skill-card ul {
+  margin: 0;
+  padding-left: 1.15rem;
+  color: var(--muted);
+}
+
+.skill-card li + li {
+  margin-top: 0.3rem;
 }
 
 .band {
@@ -554,6 +646,10 @@ main {
     grid-template-columns: 1fr;
   }
 
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .nav-toggle {
     display: inline-flex;
   }
@@ -588,6 +684,15 @@ main {
 @media (max-width: 560px) {
   .brand-code {
     display: none;
+  }
+
+  .timeline-item {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+
+  .skills-grid {
+    grid-template-columns: 1fr;
   }
 
   main {

@@ -1,12 +1,6 @@
 (function () {
-  var consoleRoot = document.querySelector("[data-console]");
+  var consoleRoot = document.getElementById("telemetry-console");
   if (!consoleRoot) return;
-
-  var list = consoleRoot.querySelector("[data-console-modules]");
-  var readout = consoleRoot.querySelector("[data-console-readout]");
-  var status = consoleRoot.querySelector("[data-console-status]");
-  var indexEl = consoleRoot.querySelector("[data-console-index]");
-  var meter = consoleRoot.querySelector("[data-console-meter]");
 
   var modules = [
     {
@@ -14,44 +8,81 @@
       title: "Identity",
       status: "Nominal",
       facts: [
-        ["Operator", "Muhammadali Valiyev"],
-        ["Program", "SITE 1101 · Principles of Information Systems"],
-        ["Term", "Fall 2026"],
-        ["Channel", "Personal portfolio"]
+        ["Name", "Muhammadali Valiyev"],
+        ["Program", "B.S. Computer Engineering · ADA University"],
+        ["Location", "Baku, Azerbaijan"],
+        ["Course", "SITE 1101 · Fall 2026"]
       ]
     },
     {
       code: "ED-02",
-      title: "Academics",
-      status: "Standby",
-      facts: [
-        ["Record", "Academic history is staged for the next content pass"],
-        ["Focus", "Information systems fundamentals"],
-        ["Surface", "This console is the resume reader"]
-      ]
-    },
-    {
-      code: "SK-03",
-      title: "Capabilities",
-      status: "Standby",
-      facts: [
-        ["Stack", "HTML5, CSS3, and vanilla JavaScript"],
-        ["Practice", "Modular pages prepared for GitHub Pages"],
-        ["Record", "Skill detail is staged for the next content pass"]
-      ]
-    },
-    {
-      code: "LOG-04",
-      title: "Signal log",
+      title: "Education",
       status: "Nominal",
       facts: [
-        ["Nav", "Home, About, and Projects share one chrome"],
-        ["Theme", "Dark and light states persist in local storage"],
-        ["Input", "Select a module or use the arrow keys"]
+        ["Current", "First-year Computer Engineering student"],
+        ["Completed", "High school, 2026"],
+        ["Preparation", "DİM · Digital SAT · IELTS Academic 6.5"]
+      ]
+    },
+    {
+      code: "SYS-03",
+      title: "Systems",
+      status: "Active",
+      facts: [
+        ["Logic", "Physical NOT, NAND, NOR, and XOR breadboard circuits"],
+        ["Robotics", "EV3 line following with color and gyro sensors"],
+        ["Control", "Filtered sensor readings, PD steering, and line recovery"],
+        ["Practice", "Python study tools and ICPC Azerbaijan contests"]
+      ]
+    },
+    {
+      code: "DIR-04",
+      title: "Direction",
+      status: "Nominal",
+      facts: [
+        ["Goal", "Pursue a Master's degree in Aerospace Engineering"],
+        ["Discipline", "Judo, karate, and kickboxing"],
+        ["Approach", "Test carefully, debug patiently, and keep iterating"]
       ]
     }
   ];
 
+  function element(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  }
+
+  consoleRoot.className = "console";
+  consoleRoot.setAttribute("data-console", "");
+  consoleRoot.setAttribute("aria-labelledby", "console-title");
+
+  var bar = element("div", "console-bar");
+  bar.append(element("span", "", "Resume.sys"));
+  var status = element("span", "console-status", "Standby");
+  bar.append(status);
+
+  var heading = element("h2", "sr-only", "Interactive resume");
+  heading.id = "console-title";
+
+  var body = element("div", "console-body");
+  var list = element("ol", "console-modules");
+  var readout = element("div", "console-readout");
+  readout.id = "console-readout";
+  readout.setAttribute("aria-live", "polite");
+  body.append(list, readout);
+
+  var meterRow = element("div", "console-meter");
+  var index = element("span", "", "01 / 04");
+  var meter = element("div", "meter");
+  meter.setAttribute("aria-hidden", "true");
+  meter.append(element("span", ""));
+  meterRow.append(index, meter);
+
+  consoleRoot.append(bar, heading, body, meterRow);
+
+  var meterFill = meter.firstElementChild;
   var active = 0;
   var buttons = [];
 
@@ -61,69 +92,46 @@
 
   function render() {
     var module = modules[active];
-    buttons.forEach(function (button, index) {
-      if (index === active) button.setAttribute("aria-current", "true");
+    buttons.forEach(function (button, buttonIndex) {
+      if (buttonIndex === active) button.setAttribute("aria-current", "true");
       else button.removeAttribute("aria-current");
     });
 
     readout.replaceChildren();
+    readout.append(element("p", "kicker", module.code));
+    readout.append(element("h2", "", module.title));
 
-    var kicker = document.createElement("p");
-    kicker.className = "kicker";
-    kicker.textContent = module.code;
-
-    var title = document.createElement("h2");
-    title.textContent = module.title;
-
-    var facts = document.createElement("dl");
-    facts.className = "console-facts";
-    module.facts.forEach(function (pair) {
-      var row = document.createElement("div");
-      var term = document.createElement("dt");
-      var detail = document.createElement("dd");
-      term.textContent = pair[0];
-      detail.textContent = pair[1];
-      row.append(term, detail);
+    var facts = element("dl", "console-facts");
+    module.facts.forEach(function (fact) {
+      var row = element("div", "");
+      row.append(element("dt", "", fact[0]), element("dd", "", fact[1]));
       facts.append(row);
     });
+    readout.append(facts, element("p", "console-hint", "Arrows step modules · Enter selects"));
 
-    var hint = document.createElement("p");
-    hint.className = "console-hint";
-    hint.textContent = "Arrows step modules · Enter selects";
-
-    readout.append(kicker, title, facts, hint);
-
-    if (status) {
-      status.textContent = module.status;
-      status.setAttribute("data-state", module.status.toLowerCase() === "nominal" ? "nominal" : "standby");
-    }
-    if (indexEl) indexEl.textContent = pad(active + 1) + " / " + pad(modules.length);
-    if (meter) meter.style.width = ((active + 1) / modules.length) * 100 + "%";
+    status.textContent = module.status;
+    status.setAttribute("data-state", module.status.toLowerCase() === "nominal" ? "nominal" : "active");
+    index.textContent = pad(active + 1) + " / " + pad(modules.length);
+    meterFill.style.width = ((active + 1) / modules.length) * 100 + "%";
   }
 
-  function select(index) {
-    active = (index + modules.length) % modules.length;
+  function select(indexToSelect) {
+    active = (indexToSelect + modules.length) % modules.length;
     render();
   }
 
-  modules.forEach(function (module, index) {
-    var item = document.createElement("li");
-    var button = document.createElement("button");
+  modules.forEach(function (module, moduleIndex) {
+    var item = element("li", "");
+    var button = element("button", "console-module");
     button.type = "button";
-    button.className = "console-module";
     button.setAttribute("aria-controls", "console-readout");
 
-    var code = document.createElement("span");
-    code.className = "console-module-code";
-    code.textContent = module.code;
-
-    var title = document.createElement("span");
-    title.className = "console-module-title";
-    title.textContent = module.title;
-
-    button.append(code, title);
+    button.append(
+      element("span", "console-module-code", module.code),
+      element("span", "console-module-title", module.title)
+    );
     button.addEventListener("click", function () {
-      select(index);
+      select(moduleIndex);
     });
     item.append(button);
     list.append(item);
@@ -135,8 +143,7 @@
       event.preventDefault();
       select(active + 1);
       buttons[active].focus();
-    }
-    if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+    } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
       event.preventDefault();
       select(active - 1);
       buttons[active].focus();
