@@ -69,6 +69,56 @@
     });
   }
 
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+
+    var field = document.createElement("textarea");
+    field.value = text;
+    field.setAttribute("readonly", "");
+    field.style.position = "fixed";
+    field.style.opacity = "0";
+    document.body.append(field);
+    field.select();
+
+    try {
+      if (!document.execCommand("copy")) {
+        throw new Error("The browser did not allow copying to the clipboard.");
+      }
+      return Promise.resolve();
+    } catch (error) {
+      return Promise.reject(error);
+    } finally {
+      field.remove();
+    }
+  }
+
+  document.querySelectorAll("[data-copy-code]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      var viewer = button.closest(".code-viewer");
+      var code = viewer && viewer.querySelector("code");
+      var status = viewer && viewer.querySelector("[data-copy-status]");
+      if (!code || !status) return;
+
+      button.disabled = true;
+      button.textContent = "Copying…";
+      copyText(code.textContent).then(function () {
+        button.textContent = "Copied";
+        status.textContent = "Code copied to clipboard.";
+      }).catch(function (error) {
+        button.textContent = "Copy failed";
+        status.textContent = "Copy failed. Select the code and copy it manually.";
+        console.error("Could not copy the code sample.", error);
+      }).then(function () {
+        button.disabled = false;
+        window.setTimeout(function () {
+          button.textContent = "Copy code";
+        }, 1800);
+      });
+    });
+  });
+
   var animated = document.querySelectorAll("[data-animate]");
   if (!animated.length) return;
 

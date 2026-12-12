@@ -475,6 +475,126 @@ main {
   gap: 1rem;
 }
 
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.project-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.project-card-wide {
+  grid-column: 1 / -1;
+}
+
+.project-art {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 8;
+  object-fit: cover;
+  background: #0b0f17;
+}
+
+.project-body {
+  padding: 1.25rem;
+}
+
+.project-body > p:not(.card-code) {
+  color: var(--muted);
+}
+
+.project-body h2 {
+  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+}
+
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.2rem;
+}
+
+.project-actions .btn {
+  font-size: 0.92rem;
+}
+
+.code-viewer {
+  margin-top: 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  background: var(--bg-elevated);
+}
+
+.code-viewer summary {
+  padding: 0.9rem 1rem;
+  color: var(--accent);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.code-viewer[open] summary {
+  border-bottom: 1px solid var(--line);
+}
+
+.code-panel {
+  padding: 0.85rem;
+}
+
+.code-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
+
+.copy-button {
+  min-height: 2.2rem;
+  font-size: 0.72rem;
+}
+
+.copy-button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.code-panel pre {
+  max-height: 27rem;
+  overflow: auto;
+  margin: 0.8rem 0 0;
+  padding: 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.4rem;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.65;
+  tab-size: 2;
+}
+
+.code-note,
+.copy-status {
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.copy-status:empty {
+  display: none;
+}
+
 /* Cards and buttons */
 .card {
   display: flex;
@@ -642,8 +762,13 @@ main {
   .hero,
   .about-layout,
   .card-grid,
+  .project-grid,
   .footer-grid {
     grid-template-columns: 1fr;
+  }
+
+  .project-card-wide {
+    grid-column: auto;
   }
 
   .skills-grid {

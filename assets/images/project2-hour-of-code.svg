@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none" role="img" aria-labelledby="title description">
+  <title id="title">Hour of Code classroom activity</title>
+  <desc id="description">Colorful code blocks form an algorithm beside a classroom attendance and signal display.</desc>
+  <rect width="640" height="360" rx="16" fill="#0B0F17"/>
+  <rect x="1" y="1" width="638" height="358" rx="15" stroke="#38BDF8" stroke-opacity=".42"/>
+  <g stroke="#38BDF8" stroke-opacity=".13">
+    <path d="M32 80h576M32 140h576M32 200h576M32 260h576"/>
+    <path d="M80 36v286M160 36v286M240 36v286M320 36v286M400 36v286M480 36v286M560 36v286"/>
+  </g>
+  <text x="34" y="36" fill="#38BDF8" font-family="ui-monospace,monospace" font-size="12" letter-spacing="2">OUTREACH // HOUR OF CODE</text>
+  <rect x="52" y="78" width="306" height="216" rx="10" fill="#10151F" stroke="#38BDF8" stroke-opacity=".45"/>
+  <path d="M52 112h306" stroke="#38BDF8" stroke-opacity=".35"/>
+  <circle cx="72" cy="96" r="4" fill="#10B981"/>
+  <circle cx="88" cy="96" r="4" fill="#38BDF8"/>
+  <circle cx="104" cy="96" r="4" fill="#94A3B8"/>
+  <path d="M82 137h117l12 12v30H94l-12-12v-30Z" fill="#153149" stroke="#38BDF8"/>
+  <text x="100" y="162" fill="#F1F5F9" font-family="ui-monospace,monospace" font-size="13">WHEN START</text>
+  <path d="M100 179v15h24" stroke="#10B981" stroke-width="2"/>
+  <path d="M124 194h164l12 12v30H136l-12-12v-30Z" fill="#13372F" stroke="#10B981"/>
+  <text x="142" y="219" fill="#F1F5F9" font-family="ui-monospace,monospace" font-size="13">IF OPPONENT</text>
+  <path d="M142 237v15h24" stroke="#38BDF8" stroke-width="2"/>
+  <path d="M166 252h107l12 12v23H178l-12-12v-23Z" fill="#282445" stroke="#A78BFA"/>
+  <text x="184" y="274" fill="#F1F5F9" font-family="ui-monospace,monospace" font-size="12">CHOOSE MOVE</text>
+  <rect x="390" y="82" width="196" height="210" rx="10" fill="#121826" stroke="#10B981" stroke-opacity=".48"/>
+  <text x="410" y="112" fill="#10B981" font-family="ui-monospace,monospace" font-size="11" letter-spacing="1.5">BAKU // CLASSROOM</text>
+  <text x="410" y="164" fill="#F1F5F9" font-family="ui-monospace,monospace" font-size="36">10</text>
+  <text x="458" y="162" fill="#94A3B8" font-family="ui-monospace,monospace" font-size="12">STUDENTS</text>
+  <path d="M410 184h154" stroke="#38BDF8" stroke-opacity=".32"/>
+  <text x="410" y="211" fill="#94A3B8" font-family="ui-monospace,monospace" font-size="11">ALGORITHMS</text>
+  <text x="410" y="234" fill="#94A3B8" font-family="ui-monospace,monospace" font-size="11">COUNTER-STRATEGY</text>
+  <text x="410" y="257" fill="#94A3B8" font-family="ui-monospace,monospace" font-size="11">AI BASICS</text>
+  <path d="M34 322h572" stroke="#38BDF8" stroke-opacity=".28"/>
+  <text x="34" y="343" fill="#94A3B8" font-family="ui-monospace,monospace" font-size="11">MICROSOFT MAKECODE // aka.ms/ba</text>
+</svg>

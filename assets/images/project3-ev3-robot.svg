@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none" role="img" aria-labelledby="title description">
+  <title id="title">EV3 line-following robot telemetry</title>
+  <desc id="description">A two-motor robot follows a curved track while a color sensor reads the line and a gyro tracks yaw.</desc>
+  <rect width="640" height="360" rx="16" fill="#0B0F17"/>
+  <rect x="1" y="1" width="638" height="358" rx="15" stroke="#38BDF8" stroke-opacity=".42"/>
+  <g stroke="#38BDF8" stroke-opacity=".12">
+    <path d="M32 80h576M32 140h576M32 200h576M32 260h576"/>
+    <path d="M80 36v286M160 36v286M240 36v286M320 36v286M400 36v286M480 36v286M560 36v286"/>
+  </g>
+  <text x="34" y="36" fill="#38BDF8" font-family="ui-monospace,monospace" font-size="12" letter-spacing="2">EV3 // LINE FOLLOW TELEMETRY</text>
+  <path d="M58 254c88-90 148 28 232-62s123-93 278-28" stroke="#F1F5F9" stroke-opacity=".14" stroke-width="26" stroke-linecap="round"/>
+  <path d="M58 254c88-90 148 28 232-62s123-93 278-28" stroke="#10B981" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 8"/>
+  <g transform="translate(246 107)">
+    <rect x="18" y="35" width="126" height="90" rx="12" fill="#121826" stroke="#38BDF8" stroke-width="2"/>
+    <rect x="48" y="10" width="67" height="36" rx="6" fill="#16344A" stroke="#38BDF8"/>
+    <rect x="66" y="19" width="31" height="18" rx="2" fill="#0B0F17" stroke="#10B981"/>
+    <circle cx="31" cy="128" r="20" fill="#0B0F17" stroke="#F1F5F9" stroke-width="5"/>
+    <circle cx="131" cy="128" r="20" fill="#0B0F17" stroke="#F1F5F9" stroke-width="5"/>
+    <path d="M44 76h72M57 94h46" stroke="#38BDF8" stroke-opacity=".7" stroke-width="3"/>
+    <circle cx="54" cy="76" r="4" fill="#10B981"/>
+    <circle cx="106" cy="76" r="4" fill="#10B981"/>
+    <path d="M81 125v27" stroke="#38BDF8" stroke-width="2"/>
+    <rect x="71" y="149" width="20" height="12" rx="2" fill="#10B981"/>
+    <path d="M81 9V-7" stroke="#A78BFA" stroke-width="2"/>
+    <circle cx="81" cy="-12" r="7" stroke="#A78BFA" stroke-width="2"/>
+  </g>
+  <g fill="#F1F5F9" font-family="ui-monospace,monospace" font-size="11">
+    <text x="48" y="106">PORT 3</text>
+    <text x="48" y="124" fill="#94A3B8">COLOR</text>
+    <text x="48" y="142" fill="#94A3B8">DOWNWARD</text>
+    <text x="468" y="110">PORT 2</text>
+    <text x="468" y="128" fill="#94A3B8">YAW GYRO</text>
+    <text x="468" y="146" fill="#94A3B8">RECOVERY</text>
+    <text x="468" y="232">PORTS B + C</text>
+    <text x="468" y="250" fill="#94A3B8">DRIVE MOTORS</text>
+  </g>
+  <path d="M132 118h78l28 28m190-25h42l16 5m-16 97h-34l-46-38" stroke="#38BDF8" stroke-opacity=".62" stroke-dasharray="4 5"/>
+  <circle cx="235" cy="145" r="4" fill="#10B981"/>
+  <circle cx="470" cy="126" r="4" fill="#A78BFA"/>
+  <circle cx="436" cy="217" r="4" fill="#10B981"/>
+  <text x="34" y="334" fill="#94A3B8" font-family="ui-monospace,monospace" font-size="11">FILTERED SENSOR // PD STEERING // ADAPTIVE SPEED // TWO-PHASE RECOVERY</text>
+</svg>

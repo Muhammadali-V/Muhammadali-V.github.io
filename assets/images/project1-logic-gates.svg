@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none" role="img" aria-labelledby="title description">
+  <title id="title">Breadboard digital logic gates</title>
+  <desc id="description">NOT, NAND, NOR, and XOR symbols connected across a technical breadboard grid.</desc>
+  <rect width="640" height="360" rx="16" fill="#0B0F17"/>
+  <rect x="1" y="1" width="638" height="358" rx="15" stroke="#38BDF8" stroke-opacity=".42"/>
+  <g stroke="#38BDF8" stroke-opacity=".12">
+    <path d="M32 80h576M32 140h576M32 200h576M32 260h576"/>
+    <path d="M80 36v286M160 36v286M240 36v286M320 36v286M400 36v286M480 36v286M560 36v286"/>
+  </g>
+  <text x="34" y="36" fill="#38BDF8" font-family="ui-monospace,monospace" font-size="12" letter-spacing="2">LOGIC LAB // BREADBOARD TEST</text>
+  <path d="M48 174h58m58 0h46m77 0h48m-229-52h24m-24 104h24m-24 0v-52m229-52h40m-40 104h40" stroke="#10B981" stroke-width="2"/>
+  <g stroke="#38BDF8" stroke-width="2">
+    <path d="M106 146v56l55-28-55-28Z"/>
+    <circle cx="168" cy="174" r="7"/>
+    <path d="M234 146h35c26 0 26 56 0 56h-35l25-28-25-28Z"/>
+    <circle cx="279" cy="174" r="7"/>
+    <path d="M337 146h35c26 0 26 56 0 56h-35c14-14 14-42 0-56Z"/>
+    <circle cx="383" cy="174" r="7"/>
+    <path d="M442 146c20 8 20 48 0 56m8-56c20 8 20 48 0 56m0-56h29c26 0 26 56 0 56h-29m-27-28h27"/>
+    <circle cx="486" cy="174" r="7"/>
+  </g>
+  <g fill="#F1F5F9" font-family="ui-monospace,monospace" font-size="13">
+    <text x="112" y="232">NOT</text>
+    <text x="237" y="232">NAND</text>
+    <text x="342" y="232">NOR</text>
+    <text x="442" y="232">XOR</text>
+  </g>
+  <g fill="#94A3B8" font-family="ui-monospace,monospace" font-size="11">
+    <text x="34" y="322">INPUT // SWITCH</text>
+    <text x="260" y="322">OUTPUT // LED</text>
+    <text x="485" y="322">TEST // VERIFIED</text>
+  </g>
+  <circle cx="56" cy="174" r="5" fill="#10B981"/>
+  <circle cx="530" cy="174" r="5" fill="#10B981"/>
+</svg>

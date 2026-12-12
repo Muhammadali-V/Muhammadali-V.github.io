@@ -61,32 +61,96 @@
         <header class="page-head" data-animate>
           <p class="kicker"><span>SYS.PROJECTS</span> Work log</p>
           <h1>Projects</h1>
-          <p class="lede">Engineering and outreach channels for the portfolio. Each card is a standby frame until a project record is added.</p>
+          <p class="lede">A record of engineering, teaching, and programming work I have done individually—from testing logic on a breadboard to recovering an EV3 robot's line using its gyro.</p>
         </header>
 
-        <section class="card-grid" aria-label="Project channels">
-          <article class="card" data-animate>
-            <img src="assets/images/channel-frame.svg" width="640" height="360" alt="Standby signal trace for an engineering project channel.">
-            <div class="card-body">
-              <p class="card-code">ENG.01</p>
-              <h2>Engineering</h2>
-              <p>Technical builds and systems work will be logged on this channel.</p>
+        <section class="project-grid" aria-label="Individual projects">
+          <article class="project-card" data-animate>
+            <img class="project-art" src="assets/images/project1-logic-gates.svg" width="640" height="360" alt="Technical schematic of NOT, NAND, NOR, and XOR gates connected to a breadboard signal path.">
+            <div class="project-body">
+              <p class="card-code">ENG.01 // Digital systems</p>
+              <h2>Breadboard Digital Logic Gates</h2>
+              <p>I constructed and tested physical NOT, NAND, NOR, and XOR circuits on breadboards. I recorded voiceovers for the NOT and XOR demonstrations and edited the eight-minute technical demo video.</p>
+              <div class="project-actions">
+                <a class="btn" href="https://www.youtube.com/watch?v=uUE0sUwJ3NE" target="_blank" rel="noopener noreferrer">Watch technical demo</a>
+                <a class="btn btn-ghost" href="https://drive.google.com/file/d/1ZEiX6p-szmow4joju9RiYZjZDDniMxNl/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Open project files</a>
+              </div>
             </div>
           </article>
-          <article class="card" data-animate>
-            <img src="assets/images/hero-telemetry.svg" width="640" height="480" alt="Telemetry display used as the outreach project frame.">
-            <div class="card-body">
-              <p class="card-code">OUT.02</p>
-              <h2>Outreach</h2>
-              <p>Teaching, community, and communication work will be logged on this channel.</p>
+
+          <article class="project-card" data-animate>
+            <img class="project-art" src="assets/images/project2-hour-of-code.svg" width="640" height="360" alt="MakeCode-style block programming illustration with algorithm steps and a classroom signal.">
+            <div class="project-body">
+              <p class="card-code">OUT.02 // Baku</p>
+              <h2>Hour of Code Outreach</h2>
+              <p>I taught 10 students at Baku Math Oriented School ("Ülvi Bünyədzadə" 7) algorithmic thinking, opponent counter-strategies, and AI basics through Microsoft MakeCode.</p>
+              <div class="project-actions">
+                <a class="btn btn-ghost" href="https://aka.ms/ba" target="_blank" rel="noopener noreferrer">Explore MakeCode</a>
+                <a class="btn" href="https://youtu.be/fXnwYJ5vvPM" target="_blank" rel="noopener noreferrer">Watch showcase video</a>
+              </div>
             </div>
           </article>
-          <article class="card" data-animate>
-            <img src="assets/images/channel-frame.svg" width="640" height="360" alt="Standby signal trace for the coursework channel.">
-            <div class="card-body">
-              <p class="card-code">CRS.03</p>
-              <h2>Coursework</h2>
-              <p>SITE 1101 artifacts will be logged on this channel.</p>
+
+          <article class="project-card project-card-wide" data-animate>
+            <img class="project-art" src="assets/images/project3-ev3-robot.svg" width="640" height="360" alt="LEGO-style EV3 robot schematic following a line with a color sensor and yaw gyro.">
+            <div class="project-body">
+              <p class="card-code">ROB.03 // Autonomous control</p>
+              <h2>Autonomous LEGO MINDSTORMS EV3 Line-Following Robot</h2>
+              <p>I programmed the robot in MakeCode EV3 JavaScript. Ports B and C drive the motors; a downward-facing color sensor on Port 3 reads the track, and a yaw gyro on Port 2 helps with turns and recovery.</p>
+              <p>The controller smooths sensor readings with an exponential low-pass filter, uses PD steering, adjusts speed for corners, and calls a two-phase gyro sweep in <code>recoverLine()</code> if it loses the line.</p>
+              <div class="project-actions">
+                <a class="btn" href="https://youtu.be/PuHLJq71f1g" target="_blank" rel="noopener noreferrer">Watch robot run</a>
+              </div>
+
+              <details class="code-viewer">
+                <summary>Inspect the line calibration and recovery functions</summary>
+                <div class="code-panel">
+                  <div class="code-toolbar">
+                    <span>EV3 JavaScript // MakeCode</span>
+                    <button class="btn btn-ghost copy-button" type="button" data-copy-code>Copy code</button>
+                  </div>
+                  <pre><code id="ev3-code">function floorFraction(light, floorReading, lineReading) {
+  const span = lineReading - floorReading;
+  if (Math.abs(span) &lt; 0.001) return 0;
+  return Math.max(0, Math.min(1, (light - floorReading) / span));
+}
+
+function recoverLine(lastTurnSign, sweepDegrees = 34) {
+  const direction = Math.sign(lastTurnSign) || 1;
+
+  // Sweep toward the last known side, then reverse past the starting heading.
+  for (let phase = 0; phase &lt; 2; phase++) {
+    const turn = phase === 0 ? direction : -direction;
+    const phaseStart = gyro.angle();
+    const limit = phase === 0 ? sweepDegrees : sweepDegrees * 2;
+
+    while (!lineDetected() &amp;&amp; Math.abs(gyro.angle() - phaseStart) &lt; limit) {
+      drive(-turn * 12, turn * 12);
+      pause(10);
+    }
+
+    if (lineDetected()) {
+      drive(0, 0);
+      return true;
+    }
+  }
+
+  drive(0, 0);
+  return false;
+}</code></pre>
+                  <p class="code-note">Uses the project’s existing <code>gyro</code>, <code>lineDetected()</code>, <code>drive()</code>, and <code>pause()</code> helpers. <code>floorFraction()</code> normalizes a color reading against calibrated floor and line values.</p>
+                  <p class="copy-status" data-copy-status aria-live="polite"></p>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <article class="project-card" data-animate>
+            <img class="project-art" src="assets/images/project4-python-tools.svg" width="640" height="360" alt="Python terminal and vocabulary flashcard illustration for study and programming practice tools.">
+            <div class="project-body">
+              <p class="card-code">DEV.04 // Python</p>
+              <h2>Python Study &amp; ICPC Practice Scripts</h2>
+              <p>I built Python tools in VS Code for spaced-repetition vocabulary decks with IPA phonetics and collocations, alongside scripts for competitive programming practice.</p>
             </div>
           </article>
         </section>
