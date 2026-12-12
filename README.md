@@ -22,6 +22,7 @@ assets/images/
   channel-frame.svg
   aerospace-vision.svg
   github-repo-card.svg
+  projects-card.svg
   project4-python-tools.svg
   photos/
     profile-photo.jpg

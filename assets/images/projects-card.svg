@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title description">
+  <title id="title">Engineering project systems</title>
+  <desc id="description">A connected schematic of digital logic, an autonomous rover, teaching tools, and Python code.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0v24" fill="none" stroke="#38bdf8" stroke-opacity=".08"/>
+    </pattern>
+    <linearGradient id="trace" x1="0" x2="1">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#111827"/>
+      <stop offset="1" stop-color="#0b1220"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" rx="20" fill="#0b0f17"/>
+  <rect x="1" y="1" width="638" height="358" rx="19" fill="url(#grid)" stroke="#38bdf8" stroke-opacity=".5" stroke-width="2"/>
+  <rect x="26" y="24" width="588" height="312" rx="13" fill="url(#panel)" stroke="#334155"/>
+  <path d="M27 67h586" stroke="#334155"/>
+  <circle cx="50" cy="45" r="6" fill="#fb7185"/>
+  <circle cx="71" cy="45" r="6" fill="#fbbf24"/>
+  <circle cx="92" cy="45" r="6" fill="#10b981"/>
+  <text x="119" y="50" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="13">PROJECT SYSTEMS / 01—04</text>
+  <text x="519" y="50" fill="#10b981" font-family="ui-monospace, monospace" font-size="11">ONLINE</text>
+
+  <path d="M112 181h416M320 99v164" fill="none" stroke="url(#trace)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M112 181v-28m208 28v-28m208 28v-28m-208 28v80" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 7"/>
+  <circle cx="112" cy="181" r="8" fill="#38bdf8"/>
+  <circle cx="320" cy="181" r="10" fill="#10b981"/>
+  <circle cx="528" cy="181" r="8" fill="#38bdf8"/>
+
+  <g transform="translate(112 132)" fill="none" stroke="#7dd3fc" stroke-width="3">
+    <circle r="25" fill="#0c2532"/>
+    <path d="M-39-15h14m-14 30h14m50-30h14m-14 30h14"/>
+    <path d="M-10-12h11c13 0 16 24 1 24h-12v-24Z" fill="#0e7490"/>
+    <circle cx="-4" cy="-5" r="2" fill="#e0f2fe" stroke="none"/>
+    <circle cx="-4" cy="5" r="2" fill="#e0f2fe" stroke="none"/>
+  </g>
+  <g transform="translate(320 132)" stroke="#a7f3d0" stroke-width="2.5">
+    <circle r="29" fill="#062c25"/>
+    <path d="M-21-9h42v22h-42zM-14-17h28v8h-28z" fill="#065f46"/>
+    <circle cx="-13" cy="18" r="6" fill="#0b0f17"/>
+    <circle cx="13" cy="18" r="6" fill="#0b0f17"/>
+    <path d="M-23-1h-10m56 0h10m-16-16v-8" fill="none"/>
+  </g>
+  <g transform="translate(528 132)" fill="none" stroke="#c4b5fd" stroke-width="2.5">
+    <rect x="-28" y="-25" width="56" height="50" rx="6" fill="#21153a"/>
+    <path d="m-11-8-8 8 8 8m22-16 8 8-8 8M3-12l-7 24" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(320 277)">
+    <rect x="-23" y="-16" width="46" height="32" rx="5" fill="#172554" stroke="#38bdf8" stroke-width="2"/>
+    <path d="M-12-5h7m5 0h12m-24 8h19m-19 8h12" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="18" cy="-7" r="2" fill="#10b981"/>
+  </g>
+
+  <g fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10" text-anchor="middle" letter-spacing="1">
+    <text x="112" y="225">LOGIC GATES</text>
+    <text x="320" y="225">EV3 ROBOTICS</text>
+    <text x="528" y="225">CODE + OUTREACH</text>
+  </g>
+  <path d="M52 309h536" stroke="#334155"/>
+  <text x="52" y="326" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.2">BUILD</text>
+  <path d="M91 322h121" stroke="#38bdf8" stroke-width="2"/>
+  <text x="229" y="326" fill="#10b981" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.2">TEST</text>
+  <path d="M264 322h121" stroke="#10b981" stroke-width="2"/>
+  <text x="402" y="326" fill="#c4b5fd" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.2">ITERATE</text>
+  <path d="M465 322h123" stroke="#c4b5fd" stroke-width="2"/>
+</svg>

@@ -1,27 +1,41 @@
 (function () {
+  function requiredElement(scope, selector) {
+    var element = scope.querySelector(selector);
+    if (!element) throw new Error("Missing required game element: " + selector);
+    return element;
+  }
+
+  function requiredElements(scope, selector) {
+    var elements = scope.querySelectorAll(selector);
+    if (!elements.length) throw new Error("Missing required game elements: " + selector);
+    return elements;
+  }
+
   var root = document.getElementById("telemetry-console");
   if (!root) return;
 
-  var canvas = root.querySelector("#space-canvas");
+  var canvas = requiredElement(root, "#space-canvas");
   var context = canvas.getContext("2d");
-  var overlay = root.querySelector("[data-game-overlay]");
-  var overlayKicker = root.querySelector("[data-overlay-kicker]");
-  var overlayTitle = root.querySelector("[data-overlay-title]");
-  var overlayCopy = root.querySelector("[data-overlay-copy]");
-  var overlayStats = root.querySelector("[data-overlay-stats]");
-  var launchButton = root.querySelector("[data-launch-mission]");
-  var restartButton = root.querySelector("[data-restart-mission]");
-  var replayButtons = document.querySelectorAll("[data-replay-mission]");
-  var accessBanner = root.querySelector("[data-access-banner]");
-  var gameStatus = root.querySelector("[data-game-status]");
-  var gateStatus = root.querySelector("[data-gate-status]");
-  var hullReadout = root.querySelector("[data-hull-count]");
-  var hullBar = root.querySelector(".hull-health");
-  var hullFill = root.querySelector("[data-hull-fill]");
-  var gemReadout = root.querySelector("[data-gem-count]");
-  var waveReadout = root.querySelector("[data-wave-count]");
-  var autoFireButton = root.querySelector("[data-auto-fire]");
-  var resume = document.querySelector("[data-resume-lock]");
+  var overlay = requiredElement(root, "[data-game-overlay]");
+  var overlayKicker = requiredElement(root, "[data-overlay-kicker]");
+  var overlayTitle = requiredElement(root, "[data-overlay-title]");
+  var overlayCopy = requiredElement(root, "[data-overlay-copy]");
+  var overlayStats = requiredElement(root, "[data-overlay-stats]");
+  var launchButton = requiredElement(root, "[data-launch-mission]");
+  var restartButton = requiredElement(root, "[data-restart-mission]");
+  var replayButtons = requiredElements(document, "[data-replay-mission]");
+  var accessBanner = requiredElement(root, "[data-access-banner]");
+  var gameStatus = requiredElement(root, "[data-game-status]");
+  var gateStatus = requiredElement(root, "[data-gate-status]");
+  var hullReadout = requiredElement(root, "[data-hull-count]");
+  var hullBar = requiredElement(root, ".hull-health");
+  var hullFill = requiredElement(root, "[data-hull-fill]");
+  var gemReadout = requiredElement(root, "[data-gem-count]");
+  var waveReadout = requiredElement(root, "[data-wave-count]");
+  var autoFireButton = requiredElement(root, "[data-auto-fire]");
+  var graderUnlock = requiredElement(root, "[data-grader-unlock]");
+  var controlButtons = requiredElements(root, "[data-control]");
+  var resume = requiredElement(document, "[data-resume-lock]");
 
   if (!context) {
     gameStatus.textContent = "Canvas is unavailable in this browser. Use Grader Quick-Unlock to open the resume.";
@@ -35,8 +49,8 @@
   var maxActiveAliens = 10;
   var spawnInterval = 3.5;
   var state = "ready";
-  var hullHP = maxHullHP;
-  var gemCount = 0;
+  let playerHp = maxHullHP;
+  let gemsCollected = 0;
   var waveCount = 0;
   var alienSpawnIndex = 0;
   var aliensDestroyed = 0;
@@ -98,18 +112,18 @@
   }
 
   function updateHud() {
-    var healthRatio = hullHP / maxHullHP;
-    hullReadout.textContent = String(hullHP);
+    var healthRatio = playerHp / maxHullHP;
+    hullReadout.textContent = String(playerHp);
     hullFill.style.width = Math.max(0, healthRatio * 100) + "%";
-    hullBar.setAttribute("aria-valuenow", String(hullHP));
-    hullBar.setAttribute("aria-valuetext", hullHP + " of " + maxHullHP + " hit points");
+    hullBar.setAttribute("aria-valuenow", String(playerHp));
+    hullBar.setAttribute("aria-valuetext", playerHp + " of " + maxHullHP + " hit points");
     hullBar.setAttribute("data-hull-level", healthRatio > 0.6 ? "healthy" : healthRatio > 0.3 ? "warning" : "critical");
-    gemReadout.textContent = String(gemCount);
+    gemReadout.textContent = String(gemsCollected);
     waveReadout.textContent = String(waveCount);
-    var remaining = Math.max(0, gemGoal - gemCount);
+    var remaining = Math.max(0, gemGoal - gemsCollected);
     var gateOpen = remaining === 0;
     gateStatus.textContent = gateOpen
-      ? "WARP GATE OPEN // FLY INSIDE"
+      ? "GATE OPEN — FLY INSIDE"
       : "WARP GATE SEALED // COLLECT " + remaining + " MORE GEM" + (remaining === 1 ? "" : "S");
     gateStatus.setAttribute("data-open", String(gateOpen));
   }
@@ -130,7 +144,7 @@
     overlayTitle.textContent = "MISSION FAILED // HULL BREACHED";
     overlayCopy.textContent = "Your engineering resume is still locked. Restart the mission to try again.";
     overlayStats.textContent =
-      "FINAL STATS // GEMS " + gemCount + "/" + gemGoal +
+      "FINAL STATS // GEMS " + gemsCollected + "/" + gemGoal +
       " · WAVES " + waveCount +
       " · ALIENS DESTROYED " + aliensDestroyed +
       " · TIME " + Math.floor(missionTime) + "s";
@@ -148,8 +162,8 @@
     animationFrame = 0;
     lastFrameTime = 0;
     state = nextState;
-    hullHP = maxHullHP;
-    gemCount = 0;
+    playerHp = maxHullHP;
+    gemsCollected = 0;
     waveCount = 0;
     alienSpawnIndex = 0;
     aliensDestroyed = 0;
@@ -172,7 +186,7 @@
     if (nextState === "playing") {
       overlay.hidden = true;
       focusCanvas();
-      animate(0);
+      gameLoop(0);
     } else {
       setOverlay("ready");
       drawScene();
@@ -189,12 +203,14 @@
     overlay.hidden = true;
     gameStatus.textContent = "Mission active. Collect twelve gems and fly through the gate.";
     focusCanvas();
-    animate(0);
+    gameLoop(0);
   }
 
   function endMission() {
     if (state !== "playing") return;
     state = "defeat";
+    if (animationFrame) window.cancelAnimationFrame(animationFrame);
+    animationFrame = 0;
     clearInputs();
     gameStatus.textContent = "Mission failed: Hull Shield depleted. Restart to fly again.";
     setOverlay("defeat");
@@ -204,10 +220,12 @@
   function unlockResume(isQuickUnlock) {
     if (state === "won") return;
     state = "won";
+    if (animationFrame) window.cancelAnimationFrame(animationFrame);
+    animationFrame = 0;
     clearInputs();
     overlay.hidden = true;
     if (isQuickUnlock) {
-      gemCount = gemGoal;
+      gemsCollected = gemGoal;
     }
     updateHud();
     gateStatus.textContent = isQuickUnlock
@@ -291,10 +309,10 @@
 
   function takeDamage(amount) {
     if (state !== "playing" || player.invulnerable > 0) return;
-    hullHP = Math.max(0, hullHP - amount);
-    player.invulnerable = 0.68;
+    playerHp = Math.max(0, playerHp - amount);
+    player.invulnerable = 0.6;
     updateHud();
-    if (hullHP === 0) endMission();
+    if (playerHp <= 0) endMission();
   }
 
   function dropGem(alien) {
@@ -303,8 +321,7 @@
       y: alien.y,
       radius: 10,
       phase: Math.random() * Math.PI * 2,
-      drift: (Math.random() - 0.5) * 24,
-      collected: false
+      drift: (Math.random() - 0.5) * 24
     });
   }
 
@@ -425,21 +442,21 @@
       }
     }
 
-    gems.forEach(function (gem) {
+    for (let gemIndex = gems.length - 1; gemIndex >= 0; gemIndex -= 1) {
+      var gem = gems[gemIndex];
       gem.phase += delta * 2;
       gem.y = Math.min(height - 42, gem.y + 17 * delta);
       gem.x = Math.max(20, Math.min(width - 20, gem.x + gem.drift * delta));
       if (Math.hypot(player.x - gem.x, player.y - gem.y) < player.radius + gem.radius + 3) {
-        gem.collected = true;
-        gemCount += 1;
-        updateHud();
+        gems.splice(gemIndex, 1);
+        if (gemsCollected < gemGoal) {
+          gemsCollected += 1;
+          updateHud();
+        }
       }
-    });
-    gems = gems.filter(function (gem) {
-      return !gem.collected;
-    });
+    }
 
-    if (gemCount >= gemGoal && player.y < 126 && player.x > width / 2 - 94 && player.x < width / 2 + 94) {
+    if (gemsCollected === gemGoal && player.y < 126 && player.x > width / 2 - 94 && player.x < width / 2 + 94) {
       unlockResume(false);
     }
   }
@@ -597,7 +614,7 @@
   }
 
   function drawGate() {
-    var open = gemCount >= gemGoal || state === "won";
+    var open = gemsCollected >= gemGoal || state === "won";
     var centerX = width / 2;
     context.save();
     context.shadowBlur = open ? 28 : 12;
@@ -777,13 +794,16 @@
     drawPlayer();
   }
 
-  function animate(timestamp) {
-    if (state !== "playing") return;
+  function gameLoop(timestamp) {
+    if (state !== "playing") {
+      animationFrame = 0;
+      return;
+    }
+    animationFrame = window.requestAnimationFrame(gameLoop);
     var delta = lastFrameTime ? Math.min((timestamp - lastFrameTime) / 1000, 0.04) : 1 / 60;
     lastFrameTime = timestamp;
     update(delta);
     drawScene();
-    if (state === "playing") animationFrame = window.requestAnimationFrame(animate);
   }
 
   function keyAction(event) {
@@ -816,7 +836,7 @@
   canvas.addEventListener("click", function () {
     if (state === "playing") focusCanvas();
   });
-  root.querySelector("[data-grader-unlock]").addEventListener("click", function () {
+  graderUnlock.addEventListener("click", function () {
     unlockResume(true);
   });
 
@@ -831,7 +851,7 @@
     gameStatus.textContent = "Auto-Fire is " + (autoFire ? "enabled. Press Spacebar to fire too." : "disabled. Hold Spacebar or use the Fire button.");
   });
 
-  root.querySelectorAll("[data-control]").forEach(function (button) {
+  controlButtons.forEach(function (button) {
     var action = button.getAttribute("data-control");
     button.addEventListener("pointerdown", function (event) {
       if (state !== "playing") return;
