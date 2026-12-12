@@ -20,6 +20,8 @@ assets/images/
   mark.svg
   hero-telemetry.svg
   channel-frame.svg
+  aerospace-vision.svg
+  github-repo-card.svg
   project4-python-tools.svg
   photos/
     profile-photo.jpg
@@ -43,8 +45,9 @@ The site uses semantic HTML5, CSS3, and vanilla JavaScript. It has no build step
 - Deep obsidian, cyan, and emerald engineering telemetry design with dark and light themes
 - Theme preference saved in `localStorage`
 - Sticky responsive navigation, active-page highlight, and mobile menu
-- Home hero profile photo and About portrait
-- Canvas space shooter on About with keyboard/touch controls, three alien types, shield health, collectible gems, and a warp gate
+- Home hero profile photo, About aerospace schematic, and a GitHub repository architecture card
+- Canvas space shooter on About with keyboard/touch controls, three durable alien types, a 100-HP hull shield, timer-spawned waves, and scrolling solar systems
+- Collect 12 gems to open the warp gate; taking damage to zero hull triggers a final-stats failure screen and restart
 - Resume sections remain hidden until the gate is reached; instructors can use Grader Quick-Unlock, and Replay Mission resets the game
 - Unlocked Education, Technical Skills, Leadership & Engineering Experience, and Aerospace Engineering Trajectory sections
 - Individual project records with switchable physical-photo galleries, a Project 4 SVG, and a copyable EV3 code viewer

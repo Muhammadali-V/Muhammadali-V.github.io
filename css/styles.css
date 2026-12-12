@@ -348,7 +348,7 @@ main {
 }
 
 .hero-figure,
-.portrait-frame {
+.aerospace-frame {
   margin: 0;
   background: var(--card);
   border: 1px solid var(--line);
@@ -357,15 +357,41 @@ main {
   overflow: hidden;
 }
 
+.hero-figure-profile {
+  padding: 0.45rem;
+}
+
+.hero-photo-frame {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  background: var(--bg-elevated);
+}
+
+.hero-profile-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
 .hero-figure figcaption,
-.portrait-frame figcaption {
+.aerospace-frame figcaption {
   padding: 0.75rem 1rem 1rem;
 }
 
-.portrait-frame > .profile-photo {
+.aerospace-frame > .aerospace-vision {
   width: 100%;
   aspect-ratio: 6 / 7;
-  object-fit: cover;
+  padding: 1.1rem;
+  object-fit: contain;
+  background: var(--bg-elevated);
+}
+
+[data-theme="dark"] .aerospace-vision {
+  filter: brightness(1.55) saturate(1.15);
 }
 
 .hero-actions {
@@ -385,6 +411,10 @@ main {
 
 .hero-note span {
   padding-inline: 0.3rem;
+  color: var(--accent-2);
+}
+
+.hero-note strong {
   color: var(--accent-2);
 }
 

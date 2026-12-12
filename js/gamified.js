@@ -8,13 +8,16 @@
   var overlayKicker = root.querySelector("[data-overlay-kicker]");
   var overlayTitle = root.querySelector("[data-overlay-title]");
   var overlayCopy = root.querySelector("[data-overlay-copy]");
+  var overlayStats = root.querySelector("[data-overlay-stats]");
   var launchButton = root.querySelector("[data-launch-mission]");
   var restartButton = root.querySelector("[data-restart-mission]");
   var replayButtons = document.querySelectorAll("[data-replay-mission]");
   var accessBanner = root.querySelector("[data-access-banner]");
   var gameStatus = root.querySelector("[data-game-status]");
   var gateStatus = root.querySelector("[data-gate-status]");
-  var shieldReadout = root.querySelector("[data-shield-count]");
+  var hullReadout = root.querySelector("[data-hull-count]");
+  var hullBar = root.querySelector(".hull-health");
+  var hullFill = root.querySelector("[data-hull-fill]");
   var gemReadout = root.querySelector("[data-gem-count]");
   var waveReadout = root.querySelector("[data-wave-count]");
   var autoFireButton = root.querySelector("[data-auto-fire]");
@@ -27,13 +30,18 @@
 
   var width = canvas.width;
   var height = canvas.height;
+  var gemGoal = 12;
+  var maxHullHP = 100;
+  var maxActiveAliens = 10;
+  var spawnInterval = 3.5;
   var state = "ready";
-  var shields = 3;
+  var hullHP = maxHullHP;
   var gemCount = 0;
-  var waveIndex = 0;
-  var spawnedInWave = 0;
-  var spawnTimer = 0;
-  var wavePause = 0;
+  var waveCount = 0;
+  var alienSpawnIndex = 0;
+  var aliensDestroyed = 0;
+  var missionTime = 0;
+  var spawnTimer = 0.45;
   var fireCooldown = 0;
   var animationFrame = 0;
   var lastFrameTime = 0;
@@ -46,32 +54,63 @@
   var enemyLasers = [];
   var gems = [];
   var stars = [];
-  var waves = [
-    ["scout", "raider", "scout", "heavy", "raider", "scout"],
-    ["raider", "heavy", "scout", "raider", "heavy", "scout"],
-    ["heavy", "scout", "raider", "heavy", "raider", "scout"]
-  ];
+  var nebulae = [];
+  var solarSystems = [];
   var lanes = [120, 252, 384, 516, 648, 780];
+  var alienTypes = ["scout", "interceptor", "heavy", "interceptor", "scout", "heavy"];
+  var solarPalettes = [
+    { sun: "#fbbf24", corona: "rgba(251, 191, 36, 0.16)", gas: "#0e7490", gasLight: "#67e8f9", ring: "#a5f3fc", rock: "#b45309" },
+    { sun: "#fb7185", corona: "rgba(244, 63, 94, 0.15)", gas: "#6d28d9", gasLight: "#c4b5fd", ring: "#c4b5fd", rock: "#9a3412" },
+    { sun: "#a3e635", corona: "rgba(163, 230, 53, 0.14)", gas: "#0369a1", gasLight: "#7dd3fc", ring: "#6ee7b7", rock: "#854d0e" }
+  ];
 
-  for (var starIndex = 0; starIndex < 90; starIndex += 1) {
+  for (var starIndex = 0; starIndex < 150; starIndex += 1) {
+    var depth = starIndex % 3;
     stars.push({
       x: Math.random() * width,
       y: Math.random() * height,
-      size: Math.random() * 1.7 + 0.35,
-      speed: Math.random() * 18 + 5,
-      alpha: Math.random() * 0.55 + 0.2
+      size: 0.45 + depth * 0.5 + Math.random() * 0.45,
+      speed: 9 + depth * 17 + Math.random() * 8,
+      alpha: 0.22 + depth * 0.18 + Math.random() * 0.18
+    });
+  }
+
+  for (var nebulaIndex = 0; nebulaIndex < 4; nebulaIndex += 1) {
+    nebulae.push({
+      x: 80 + Math.random() * (width - 160),
+      y: Math.random() * height,
+      radius: 95 + Math.random() * 90,
+      speed: 5 + Math.random() * 8,
+      color: nebulaIndex % 2 === 0 ? "56, 189, 248" : "139, 92, 246",
+      alpha: 0.08 + Math.random() * 0.055
+    });
+  }
+
+  for (var systemIndex = 0; systemIndex < 4; systemIndex += 1) {
+    solarSystems.push({
+      x: 110 + Math.random() * (width - 220),
+      y: -140 + systemIndex * 245,
+      speed: 11 + systemIndex * 4,
+      scale: 0.54 + (systemIndex % 3) * 0.12,
+      phase: Math.random() * Math.PI * 2,
+      palette: systemIndex % solarPalettes.length
     });
   }
 
   function updateHud() {
-    shieldReadout.textContent = shields + " / 3";
+    var healthRatio = hullHP / maxHullHP;
+    hullReadout.textContent = String(hullHP);
+    hullFill.style.width = Math.max(0, healthRatio * 100) + "%";
+    hullBar.setAttribute("aria-valuenow", String(hullHP));
+    hullBar.setAttribute("aria-valuetext", hullHP + " of " + maxHullHP + " hit points");
+    hullBar.setAttribute("data-hull-level", healthRatio > 0.6 ? "healthy" : healthRatio > 0.3 ? "warning" : "critical");
     gemReadout.textContent = String(gemCount);
-    waveReadout.textContent = Math.min(waveIndex + 1, waves.length) + " / " + waves.length;
-    if (waveIndex >= waves.length) waveReadout.textContent = waves.length + " / " + waves.length;
-    var gateOpen = gemCount >= 6;
+    waveReadout.textContent = String(waveCount);
+    var remaining = Math.max(0, gemGoal - gemCount);
+    var gateOpen = remaining === 0;
     gateStatus.textContent = gateOpen
       ? "WARP GATE OPEN // FLY INSIDE"
-      : "WARP GATE SEALED // COLLECT " + (6 - gemCount) + " MORE GEM" + (gemCount === 5 ? "" : "S");
+      : "WARP GATE SEALED // COLLECT " + remaining + " MORE GEM" + (remaining === 1 ? "" : "S");
     gateStatus.setAttribute("data-open", String(gateOpen));
   }
 
@@ -79,15 +118,22 @@
     overlay.hidden = false;
     launchButton.hidden = type !== "ready";
     restartButton.hidden = type !== "defeat";
+    overlayStats.hidden = type !== "defeat";
     if (type === "ready") {
       overlayKicker.textContent = "MISSION READY";
-      overlayTitle.textContent = "Collect six gems. Reach the warp gate.";
-      overlayCopy.textContent = "Auto-Fire is on. Dodge incoming fire and pilot through the gate once it opens.";
-    } else {
-      overlayKicker.textContent = "SHIELDS DEPLETED";
-      overlayTitle.textContent = "Mission failed. Your resume is still locked.";
-      overlayCopy.textContent = "Restart the mission and collect six gems to power the warp gate.";
+      overlayTitle.textContent = "Collect twelve gems. Reach the warp gate.";
+      overlayCopy.textContent = "Auto-Fire is on. Dodge incoming fire and protect the hull.";
+      return;
     }
+
+    overlayKicker.textContent = "HULL BREACH";
+    overlayTitle.textContent = "MISSION FAILED // HULL BREACHED";
+    overlayCopy.textContent = "Your engineering resume is still locked. Restart the mission to try again.";
+    overlayStats.textContent =
+      "FINAL STATS // GEMS " + gemCount + "/" + gemGoal +
+      " · WAVES " + waveCount +
+      " · ALIENS DESTROYED " + aliensDestroyed +
+      " · TIME " + Math.floor(missionTime) + "s";
   }
 
   function clearInputs() {
@@ -102,12 +148,13 @@
     animationFrame = 0;
     lastFrameTime = 0;
     state = nextState;
-    shields = 3;
+    hullHP = maxHullHP;
     gemCount = 0;
-    waveIndex = 0;
-    spawnedInWave = 0;
-    spawnTimer = 0.25;
-    wavePause = 0;
+    waveCount = 0;
+    alienSpawnIndex = 0;
+    aliensDestroyed = 0;
+    missionTime = 0;
+    spawnTimer = 0.45;
     fireCooldown = 0;
     player = { x: width / 2, y: height - 76, radius: 17, speed: 325, invulnerable: 0 };
     aliens = [];
@@ -121,9 +168,10 @@
     resume.classList.remove("resume-revealed");
     accessBanner.hidden = true;
     updateHud();
-    gameStatus.textContent = "Controls: WASD / arrows to fly · Space to fire · Auto-Fire is " + (autoFire ? "enabled." : "disabled.");
+    gameStatus.textContent = "Controls: Arrow Keys / WASD to fly · Spacebar to fire · Auto-Fire is " + (autoFire ? "enabled." : "disabled.");
     if (nextState === "playing") {
       overlay.hidden = true;
+      focusCanvas();
       animate(0);
     } else {
       setOverlay("ready");
@@ -131,19 +179,24 @@
     }
   }
 
+  function focusCanvas() {
+    canvas.focus({ preventScroll: true });
+  }
+
   function launchMission() {
     if (state !== "ready") return;
     state = "playing";
     overlay.hidden = true;
-    gameStatus.textContent = "Mission active. Collect six gems and fly through the gate.";
-    canvas.focus({ preventScroll: true });
+    gameStatus.textContent = "Mission active. Collect twelve gems and fly through the gate.";
+    focusCanvas();
     animate(0);
   }
 
   function endMission() {
+    if (state !== "playing") return;
     state = "defeat";
     clearInputs();
-    gameStatus.textContent = "Mission failed: all three shields are depleted.";
+    gameStatus.textContent = "Mission failed: Hull Shield depleted. Restart to fly again.";
     setOverlay("defeat");
     drawScene();
   }
@@ -153,10 +206,8 @@
     state = "won";
     clearInputs();
     overlay.hidden = true;
-    shields = Math.max(shields, 1);
     if (isQuickUnlock) {
-      gemCount = 6;
-      waveIndex = waves.length;
+      gemCount = gemGoal;
     }
     updateHud();
     gateStatus.textContent = isQuickUnlock
@@ -188,12 +239,15 @@
   }
 
   function spawnAlien(type, index) {
+    if (aliens.length >= maxActiveAliens) return;
     var specs = {
-      scout: { hp: 1, radius: 15, color: "#38bdf8", speed: 2.2, amplitude: 38, fireRate: 0 },
-      raider: { hp: 2, radius: 19, color: "#c084fc", speed: 1.45, amplitude: 72, fireRate: 0 },
-      heavy: { hp: 3, radius: 25, color: "#fb923c", speed: 0.8, amplitude: 24, fireRate: 2.25 }
+      scout: { hp: 2, radius: 15, color: "#38bdf8", speed: 2.25, amplitude: 45, fireRate: 0 },
+      interceptor: { hp: 4, radius: 19, color: "#c084fc", speed: 1.55, amplitude: 76, fireRate: 0 },
+      heavy: { hp: 7, radius: 25, color: "#fb923c", speed: 0.78, amplitude: 34, fireRate: 1.8 }
     };
     var spec = specs[type];
+    var lane = index % lanes.length;
+    var row = Math.floor(index / lanes.length) % 3;
     aliens.push({
       type: type,
       hp: spec.hp,
@@ -203,41 +257,31 @@
       speed: spec.speed,
       amplitude: spec.amplitude,
       fireRate: spec.fireRate,
-      fireCooldown: 1.3 + Math.random() * 0.8,
-      x: lanes[index],
-      y: 112 + ((index % 2) * 28),
-      baseX: lanes[index],
-      baseY: 112 + ((index % 2) * 28),
+      fireCooldown: 1.1 + Math.random() * 0.9,
+      x: lanes[lane],
+      y: 112 + row * 34,
+      baseX: lanes[lane],
+      baseY: 112 + row * 34,
       phase: Math.random() * Math.PI * 2,
-      time: 0
+      time: 0,
+      hitFlash: 0
     });
   }
 
-  function spawnWave(delta) {
-    if (waveIndex >= waves.length) return;
-    if (spawnedInWave < waves[waveIndex].length) {
-      if (spawnTimer <= 0) {
-        spawnAlien(waves[waveIndex][spawnedInWave], spawnedInWave);
-        spawnedInWave += 1;
-        spawnTimer = 0.72;
-      }
-      return;
+  function spawnWave() {
+    if (spawnTimer > 0) return;
+    var availableSlots = maxActiveAliens - aliens.length;
+    var spawnCount = Math.min(3, availableSlots);
+    for (var i = 0; i < spawnCount; i += 1) {
+      var type = alienTypes[alienSpawnIndex % alienTypes.length];
+      spawnAlien(type, alienSpawnIndex);
+      alienSpawnIndex += 1;
     }
-    if (aliens.length === 0) {
-      if (waveIndex === waves.length - 1) {
-        waveIndex = waves.length;
-        updateHud();
-        return;
-      }
-      if (wavePause <= 0) wavePause = 1.2;
-      wavePause -= delta;
-      if (wavePause <= 0) {
-        waveIndex += 1;
-        spawnedInWave = 0;
-        spawnTimer = 0.55;
-        updateHud();
-      }
+    if (spawnCount > 0) {
+      waveCount += 1;
+      updateHud();
     }
+    spawnTimer = spawnInterval;
   }
 
   function shoot() {
@@ -245,12 +289,12 @@
     playerLasers.push({ x: player.x + 7, y: player.y - 17, radius: 3, speed: 570 });
   }
 
-  function takeDamage() {
-    if (player.invulnerable > 0) return;
-    shields -= 1;
-    player.invulnerable = 1.25;
+  function takeDamage(amount) {
+    if (state !== "playing" || player.invulnerable > 0) return;
+    hullHP = Math.max(0, hullHP - amount);
+    player.invulnerable = 0.68;
     updateHud();
-    if (shields <= 0) endMission();
+    if (hullHP === 0) endMission();
   }
 
   function dropGem(alien) {
@@ -264,8 +308,37 @@
     });
   }
 
+  function updateSpace(delta) {
+    stars.forEach(function (star) {
+      star.y += star.speed * delta;
+      if (star.y > height) {
+        star.y = 0;
+        star.x = Math.random() * width;
+      }
+    });
+    nebulae.forEach(function (nebula) {
+      nebula.y += nebula.speed * delta;
+      if (nebula.y > height + nebula.radius) {
+        nebula.y = -nebula.radius;
+        nebula.x = 80 + Math.random() * (width - 160);
+      }
+    });
+    solarSystems.forEach(function (system) {
+      system.y += system.speed * delta;
+      system.phase += delta * 0.18;
+      if (system.y > height + 320) {
+        system.y = -260 - Math.random() * 420;
+        system.x = 110 + Math.random() * (width - 220);
+        system.palette = (system.palette + 1) % solarPalettes.length;
+      }
+    });
+  }
+
   function update(delta) {
     if (state !== "playing") return;
+    missionTime += delta;
+    updateSpace(delta);
+
     var dx = (keyboard.right || touch.right ? 1 : 0) - (keyboard.left || touch.left ? 1 : 0);
     var dy = (keyboard.down || touch.down ? 1 : 0) - (keyboard.up || touch.up ? 1 : 0);
     var magnitude = Math.sqrt(dx * dx + dy * dy) || 1;
@@ -283,26 +356,33 @@
     }
 
     spawnTimer -= delta;
+    spawnWave();
 
     aliens.forEach(function (alien) {
       alien.time += delta;
+      alien.hitFlash = Math.max(0, alien.hitFlash - delta);
       alien.x = alien.baseX + Math.sin(alien.time * alien.speed + alien.phase) * alien.amplitude;
       alien.y = alien.baseY + Math.cos(alien.time * 1.3 + alien.phase) * 13;
       if (alien.fireRate > 0) {
         alien.fireCooldown -= delta;
         if (alien.fireCooldown <= 0) {
+          var aimX = player.x - alien.x;
+          var aimY = player.y - alien.y;
+          var aimLength = Math.hypot(aimX, aimY) || 1;
+          var laserSpeed = 245;
           enemyLasers.push({
             x: alien.x,
             y: alien.y + alien.radius,
-            vx: (player.x - alien.x) * 0.14,
-            vy: 245,
-            radius: 5
+            vx: (aimX / aimLength) * laserSpeed,
+            vy: (aimY / aimLength) * laserSpeed,
+            radius: 5,
+            damage: 12
           });
           alien.fireCooldown = alien.fireRate + Math.random() * 0.8;
         }
       }
       if (Math.hypot(player.x - alien.x, player.y - alien.y) < player.radius + alien.radius - 3) {
-        takeDamage();
+        takeDamage(26);
       }
     });
     if (state !== "playing") return;
@@ -318,9 +398,11 @@
         var target = aliens[alienIndex];
         if (Math.hypot(laser.x - target.x, laser.y - target.y) < laser.radius + target.radius) {
           target.hp -= 1;
+          target.hitFlash = 0.13;
           playerLasers.splice(laserIndex, 1);
           if (target.hp <= 0) {
             dropGem(target);
+            aliensDestroyed += 1;
             aliens.splice(alienIndex, 1);
           }
           break;
@@ -338,7 +420,7 @@
       }
       if (Math.hypot(player.x - enemyLaser.x, player.y - enemyLaser.y) < player.radius + enemyLaser.radius) {
         enemyLasers.splice(enemyLaserIndex, 1);
-        takeDamage();
+        takeDamage(enemyLaser.damage);
         if (state !== "playing") return;
       }
     }
@@ -357,16 +439,139 @@
       return !gem.collected;
     });
 
-    spawnWave(delta);
-    if (gemCount >= 6 && player.y < 126 && player.x > width / 2 - 94 && player.x < width / 2 + 94) {
+    if (gemCount >= gemGoal && player.y < 126 && player.x > width / 2 - 94 && player.x < width / 2 + 94) {
       unlockResume(false);
     }
   }
 
+  function drawSolarSystem(system) {
+    var palette = solarPalettes[system.palette];
+    var scale = system.scale;
+    context.save();
+    context.translate(system.x, system.y);
+    context.scale(scale, scale);
+    context.globalAlpha = 0.72;
+
+    var corona = context.createRadialGradient(0, 0, 8, 0, 0, 116);
+    corona.addColorStop(0, palette.corona);
+    corona.addColorStop(1, "rgba(7, 11, 19, 0)");
+    context.fillStyle = corona;
+    context.beginPath();
+    context.arc(0, 0, 116, 0, Math.PI * 2);
+    context.fill();
+
+    context.save();
+    context.translate(0, 0);
+    context.rotate(system.phase);
+    context.strokeStyle = palette.sun;
+    context.globalAlpha = 0.42;
+    context.lineWidth = 2;
+    for (var ray = 0; ray < 20; ray += 1) {
+      var angle = (Math.PI * 2 * ray) / 20;
+      context.beginPath();
+      context.moveTo(Math.cos(angle) * 51, Math.sin(angle) * 51);
+      context.lineTo(Math.cos(angle) * (67 + (ray % 3) * 5), Math.sin(angle) * (67 + (ray % 3) * 5));
+      context.stroke();
+    }
+    context.restore();
+
+    var sunGradient = context.createRadialGradient(-12, -14, 4, 0, 0, 43);
+    sunGradient.addColorStop(0, "#fff7ed");
+    sunGradient.addColorStop(0.55, palette.sun);
+    sunGradient.addColorStop(1, "#f97316");
+    context.globalAlpha = 0.9;
+    context.fillStyle = sunGradient;
+    context.beginPath();
+    context.arc(0, 0, 41, 0, Math.PI * 2);
+    context.fill();
+
+    context.save();
+    context.translate(112, 75);
+    context.rotate(-0.2 + system.phase * 0.15);
+    context.globalAlpha = 0.55;
+    context.strokeStyle = palette.ring;
+    context.lineWidth = 7;
+    context.beginPath();
+    context.ellipse(0, 0, 63, 19, 0, 0, Math.PI * 2);
+    context.stroke();
+    var gasGradient = context.createRadialGradient(-13, -17, 3, 0, 0, 39);
+    gasGradient.addColorStop(0, palette.gasLight);
+    gasGradient.addColorStop(1, palette.gas);
+    context.globalAlpha = 0.82;
+    context.fillStyle = gasGradient;
+    context.beginPath();
+    context.arc(0, 0, 37, 0, Math.PI * 2);
+    context.fill();
+    context.save();
+    context.beginPath();
+    context.arc(0, 0, 36, 0, Math.PI * 2);
+    context.clip();
+    context.globalAlpha = 0.24;
+    context.strokeStyle = "#e0f2fe";
+    context.lineWidth = 4;
+    for (var band = -24; band <= 24; band += 12) {
+      context.beginPath();
+      context.moveTo(-38, band);
+      context.quadraticCurveTo(0, band + 8, 38, band);
+      context.stroke();
+    }
+    context.restore();
+    context.globalAlpha = 0.76;
+    context.strokeStyle = palette.ring;
+    context.lineWidth = 2;
+    context.beginPath();
+    context.ellipse(0, 0, 63, 19, 0, 0, Math.PI * 2);
+    context.stroke();
+    context.restore();
+
+    context.save();
+    context.translate(-99, 145);
+    var rockGradient = context.createRadialGradient(-7, -9, 1, 0, 0, 25);
+    rockGradient.addColorStop(0, "#fde68a");
+    rockGradient.addColorStop(1, palette.rock);
+    context.globalAlpha = 0.72;
+    context.fillStyle = rockGradient;
+    context.beginPath();
+    context.arc(0, 0, 24, 0, Math.PI * 2);
+    context.fill();
+    context.fillStyle = "rgba(15, 23, 42, 0.28)";
+    context.beginPath();
+    context.arc(-7, -4, 4, 0, Math.PI * 2);
+    context.arc(8, 7, 3, 0, Math.PI * 2);
+    context.fill();
+    context.fillStyle = "#cbd5e1";
+    context.beginPath();
+    context.arc(-67, 165, 10, 0, Math.PI * 2);
+    context.fill();
+    context.fillStyle = "rgba(15, 23, 42, 0.3)";
+    context.beginPath();
+    context.arc(-70, 162, 2.5, 0, Math.PI * 2);
+    context.arc(-63, 168, 1.8, 0, Math.PI * 2);
+    context.fill();
+    context.restore();
+
+    context.restore();
+  }
+
   function drawStarfield() {
-    context.fillStyle = "#070b13";
+    var background = context.createLinearGradient(0, 0, 0, height);
+    background.addColorStop(0, "#070b13");
+    background.addColorStop(0.55, "#0b1020");
+    background.addColorStop(1, "#070b13");
+    context.fillStyle = background;
     context.fillRect(0, 0, width, height);
-    context.strokeStyle = "rgba(56, 189, 248, 0.075)";
+
+    nebulae.forEach(function (nebula) {
+      var haze = context.createRadialGradient(nebula.x, nebula.y, 0, nebula.x, nebula.y, nebula.radius);
+      haze.addColorStop(0, "rgba(" + nebula.color + ", " + nebula.alpha + ")");
+      haze.addColorStop(1, "rgba(" + nebula.color + ", 0)");
+      context.fillStyle = haze;
+      context.fillRect(nebula.x - nebula.radius, nebula.y - nebula.radius, nebula.radius * 2, nebula.radius * 2);
+    });
+
+    solarSystems.forEach(drawSolarSystem);
+
+    context.strokeStyle = "rgba(56, 189, 248, 0.045)";
     context.lineWidth = 1;
     for (var gridX = 0; gridX <= width; gridX += 60) {
       context.beginPath();
@@ -380,25 +585,19 @@
       context.lineTo(width, gridY);
       context.stroke();
     }
+
     stars.forEach(function (star) {
       context.globalAlpha = star.alpha;
-      context.fillStyle = "#dbeafe";
+      context.fillStyle = "#e0f2fe";
       context.beginPath();
       context.arc(star.x, star.y, star.size, 0, Math.PI * 2);
       context.fill();
-      if (state === "playing") {
-        star.y += star.speed / 60;
-        if (star.y > height) {
-          star.y = 0;
-          star.x = Math.random() * width;
-        }
-      }
     });
     context.globalAlpha = 1;
   }
 
   function drawGate() {
-    var open = gemCount >= 6 || state === "won";
+    var open = gemCount >= gemGoal || state === "won";
     var centerX = width / 2;
     context.save();
     context.shadowBlur = open ? 28 : 12;
@@ -481,18 +680,18 @@
   function drawAlien(alien) {
     context.save();
     context.translate(alien.x, alien.y);
-    context.fillStyle = alien.color;
+    context.fillStyle = alien.hitFlash > 0 ? "#ffffff" : alien.color;
     context.strokeStyle = "#f8fafc";
     context.lineWidth = 1.4;
     context.shadowColor = alien.color;
-    context.shadowBlur = 13;
+    context.shadowBlur = alien.hitFlash > 0 ? 20 : 13;
     context.beginPath();
     if (alien.type === "scout") {
       context.moveTo(0, alien.radius);
       context.lineTo(-alien.radius, -alien.radius * 0.7);
       context.lineTo(0, -alien.radius * 0.25);
       context.lineTo(alien.radius, -alien.radius * 0.7);
-    } else if (alien.type === "raider") {
+    } else if (alien.type === "interceptor") {
       context.moveTo(-alien.radius, -4);
       context.lineTo(-alien.radius * 0.55, -alien.radius * 0.75);
       context.lineTo(0, -alien.radius * 0.45);
@@ -517,11 +716,14 @@
     context.arc(-4, -2, 2, 0, Math.PI * 2);
     context.arc(4, -2, 2, 0, Math.PI * 2);
     context.fill();
-    if (alien.maxHp > 1) {
-      context.fillStyle = "rgba(15, 23, 42, 0.8)";
-      context.fillRect(-alien.radius, alien.radius + 5, alien.radius * 2, 3);
-      context.fillStyle = "#f8fafc";
-      context.fillRect(-alien.radius, alien.radius + 5, alien.radius * 2 * (alien.hp / alien.maxHp), 3);
+
+    if (alien.maxHp > 1 && alien.hp < alien.maxHp) {
+      var barWidth = alien.radius * 2;
+      var barY = -alien.radius - 10;
+      context.fillStyle = "rgba(15, 23, 42, 0.95)";
+      context.fillRect(-alien.radius, barY, barWidth, 4);
+      context.fillStyle = alien.hp / alien.maxHp > 0.6 ? "#10b981" : alien.hp / alien.maxHp > 0.3 ? "#f59e0b" : "#ef4444";
+      context.fillRect(-alien.radius, barY, barWidth * (alien.hp / alien.maxHp), 4);
     }
     context.restore();
   }
@@ -611,6 +813,9 @@
   restartButton.addEventListener("click", function () {
     if (state === "defeat") resetMission("playing");
   });
+  canvas.addEventListener("click", function () {
+    if (state === "playing") focusCanvas();
+  });
   root.querySelector("[data-grader-unlock]").addEventListener("click", function () {
     unlockResume(true);
   });
@@ -623,7 +828,7 @@
     autoFire = !autoFire;
     autoFireButton.textContent = "Auto-Fire: " + (autoFire ? "ON" : "OFF");
     autoFireButton.setAttribute("aria-pressed", String(autoFire));
-    gameStatus.textContent = "Auto-Fire is " + (autoFire ? "enabled. Press Space to fire too." : "disabled. Hold Space or use the Fire button.");
+    gameStatus.textContent = "Auto-Fire is " + (autoFire ? "enabled. Press Spacebar to fire too." : "disabled. Hold Spacebar or use the Fire button.");
   });
 
   root.querySelectorAll("[data-control]").forEach(function (button) {

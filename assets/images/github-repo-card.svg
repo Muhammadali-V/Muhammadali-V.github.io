@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title description">
+  <title id="title">Repository architecture</title>
+  <desc id="description">A code repository window with HTML, CSS, JavaScript, and image asset branches connected to a central source control node.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0v24" fill="none" stroke="#38bdf8" stroke-opacity=".08" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111827"/>
+      <stop offset="1" stop-color="#0b1220"/>
+    </linearGradient>
+    <linearGradient id="repo" x1="0" x2="1">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" rx="20" fill="#0b0f17"/>
+  <rect x="1" y="1" width="638" height="358" rx="19" fill="url(#grid)" stroke="#38bdf8" stroke-opacity=".5" stroke-width="2"/>
+  <rect x="28" y="24" width="584" height="312" rx="13" fill="url(#panel)" stroke="#334155"/>
+  <path d="M29 66h582" stroke="#334155"/>
+  <circle cx="51" cy="45" r="6" fill="#fb7185"/>
+  <circle cx="72" cy="45" r="6" fill="#fbbf24"/>
+  <circle cx="93" cy="45" r="6" fill="#10b981"/>
+  <text x="124" y="50" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="13">Muhammadali-V / portfolio</text>
+  <rect x="478" y="34" width="105" height="22" rx="11" fill="#064e3b" stroke="#10b981"/>
+  <text x="530" y="49" fill="#a7f3d0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10">MAIN · SYNCED</text>
+
+  <rect x="47" y="84" width="210" height="229" rx="8" fill="#0b1220" stroke="#1e293b"/>
+  <text x="65" y="108" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11" letter-spacing="1">PROJECT TREE</text>
+  <path d="M72 126v151m0-123h19m-19 42h19m-19 42h19m-19 42h19" fill="none" stroke="#334155" stroke-width="2"/>
+  <g font-family="ui-monospace, monospace" font-size="13">
+    <text x="99" y="158" fill="#e2e8f0">index.html</text>
+    <text x="99" y="200" fill="#e2e8f0">styles.css</text>
+    <text x="99" y="242" fill="#e2e8f0">gamified.js</text>
+    <text x="99" y="284" fill="#e2e8f0">assets/</text>
+  </g>
+  <g fill="none" stroke-width="2">
+    <path d="M77 150h12m-12 42h12m-12 42h12m-12 42h12" stroke="#38bdf8"/>
+    <circle cx="72" cy="150" r="4" fill="#38bdf8" stroke="none"/>
+    <circle cx="72" cy="192" r="4" fill="#10b981" stroke="none"/>
+    <circle cx="72" cy="234" r="4" fill="#a78bfa" stroke="none"/>
+    <circle cx="72" cy="276" r="4" fill="#fbbf24" stroke="none"/>
+  </g>
+
+  <rect x="276" y="84" width="317" height="229" rx="8" fill="#080d16" stroke="#1e293b"/>
+  <text x="296" y="108" fill="#64748b" font-family="ui-monospace, monospace" font-size="11">SOURCE CONTROL / COMPONENT MAP</text>
+  <g fill="none" stroke="url(#repo)" stroke-width="3" stroke-linecap="round">
+    <path d="M333 157h102m0 0 38-25m-38 25 38 25m-38-25v75m0 0h-91m91 0h92"/>
+  </g>
+  <g stroke="#0b0f17" stroke-width="3">
+    <circle cx="333" cy="157" r="17" fill="#38bdf8"/>
+    <circle cx="435" cy="157" r="21" fill="#10b981"/>
+    <circle cx="473" cy="132" r="12" fill="#38bdf8"/>
+    <circle cx="473" cy="182" r="12" fill="#a78bfa"/>
+    <circle cx="435" cy="232" r="12" fill="#fbbf24"/>
+    <circle cx="344" cy="232" r="12" fill="#38bdf8"/>
+    <circle cx="527" cy="232" r="12" fill="#10b981"/>
+  </g>
+  <text x="333" y="162" fill="#0b0f17" text-anchor="middle" font-family="ui-monospace, monospace" font-weight="700" font-size="14">&lt;/&gt;</text>
+  <text x="435" y="162" fill="#052e22" text-anchor="middle" font-family="ui-monospace, monospace" font-weight="700" font-size="11">git</text>
+  <g fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="10">
+    <text x="492" y="135">UI</text>
+    <text x="492" y="185">GAME</text>
+    <text x="287" y="264">HTML</text>
+    <text x="414" y="264">CSS</text>
+    <text x="505" y="264">ASSETS</text>
+  </g>
+  <path d="M297 286h266" stroke="#1e293b"/>
+  <text x="297" y="301" fill="#64748b" font-family="ui-monospace, monospace" font-size="10">4 MODULES · STATIC SITE · GITHUB PAGES</text>
+</svg>

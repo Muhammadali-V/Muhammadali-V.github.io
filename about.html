@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Pilot a starfighter, collect six gems, and unlock Muhammadali Valiyev's engineering resume.">
+    <meta name="description" content="Pilot a starfighter, collect twelve gems, and unlock Muhammadali Valiyev's engineering resume.">
     <meta name="theme-color" content="#0B0F17">
     <title>About — Muhammadali Valiyev</title>
     <link rel="icon" href="assets/images/mark.svg" type="image/svg+xml">
@@ -62,13 +62,13 @@
         <header class="page-head" data-animate>
           <p class="kicker"><span>SYS.ABOUT</span> Operator file</p>
           <h1>About</h1>
-          <p class="lede">Collect six energy gems, evade the alien fleet, and fly through the warp gate to reveal my resume.</p>
+          <p class="lede">Collect twelve energy gems, evade the alien fleet, and fly through the warp gate to reveal my resume.</p>
         </header>
 
         <div class="about-layout">
-          <figure class="portrait-frame" data-animate>
-            <img class="profile-photo" src="assets/images/photos/profile-photo.jpg" width="480" height="560" alt="Muhammadali Valiyev portrait">
-            <figcaption class="kicker">IMG.01 // Operator profile</figcaption>
+          <figure class="aerospace-frame" data-animate>
+            <img class="aerospace-vision" src="assets/images/aerospace-vision.svg" width="720" height="840" alt="Orbital spacecraft and rocket trajectory schematic with planets, telemetry traces, and guidance markings.">
+            <figcaption class="kicker">AERO.01 // Flight systems schematic</figcaption>
           </figure>
 
           <div class="about-intro" data-animate>
@@ -83,38 +83,46 @@
           <header class="arcade-heading">
             <p class="kicker"><span>VALIYEV-01</span> // Aerospace &amp; Systems Telemetry</p>
             <h2 id="arcade-title">Warp Gate: Resume Access</h2>
-            <p>Destroy alien ships, retrieve six gems, and fly into the open gate. Keep your shields intact.</p>
+            <p>Destroy alien ships, retrieve twelve gems, and fly into the open gate. Protect the hull and shield system.</p>
           </header>
 
           <div class="game-shell">
             <div class="game-hud" aria-label="Mission dashboard">
               <div class="game-metrics">
                 <div class="game-metric">
-                  <span class="hud-label">Shields</span>
-                  <strong data-shield-count>3 / 3</strong>
-                </div>
-                <div class="game-metric">
                   <span class="hud-label">Gems Collected</span>
-                  <strong><span data-gem-count>0</span> / 6</strong>
+                  <strong><span data-gem-count>0</span> / 12</strong>
                 </div>
-                <div class="game-metric">
+                <div class="game-metric wave-metric">
                   <span class="hud-label">Wave</span>
-                  <strong data-wave-count>0 / 3</strong>
+                  <strong data-wave-count>0</strong>
+                </div>
+                <div class="game-metric hull-metric">
+                  <div class="hull-readout">
+                    <span class="hud-label">Hull Shield</span>
+                    <strong><span data-hull-count>100</span> / 100 HP</strong>
+                  </div>
+                  <div class="hull-health" role="progressbar" aria-label="Hull Shield Health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" data-hull-level="healthy">
+                    <span data-hull-fill></span>
+                  </div>
                 </div>
               </div>
               <button class="grader-unlock" type="button" data-grader-unlock>Grader Quick-Unlock</button>
             </div>
 
-            <p class="gate-status" data-gate-status role="status" aria-live="polite">WARP GATE SEALED // COLLECT 6 GEMS</p>
+            <p class="gate-status" data-gate-status role="status" aria-live="polite">WARP GATE SEALED // COLLECT 12 GEMS</p>
+            <p class="controls-banner">CONTROLS: Use Arrow Keys (← ↑ ↓ →) or WASD to pilot | Spacebar to fire | Collect 12 Gems to open the Warp Gate</p>
 
             <div class="canvas-frame">
-              <canvas id="space-canvas" width="900" height="600" tabindex="0" aria-label="Space shooter game. Move with WASD or arrow keys and shoot with Space. Collect six gems and fly through the gate at the top.">
+              <canvas id="space-canvas" width="900" height="600" tabindex="0" aria-label="Space shooter game. Move with arrow keys or WASD and shoot with Spacebar. Collect twelve gems and fly through the gate at the top.">
                 This space-shooter requires a browser with HTML canvas support. Use Grader Quick-Unlock to open the resume.
               </canvas>
+              <div class="canvas-controls" aria-hidden="true">ARROWS / WASD · SPACEBAR · 12 GEMS</div>
               <div class="game-overlay" data-game-overlay>
                 <p class="game-overlay-kicker" data-overlay-kicker>MISSION READY</p>
-                <h3 data-overlay-title>Collect six gems. Reach the warp gate.</h3>
+                <h3 data-overlay-title>Collect twelve gems. Reach the warp gate.</h3>
                 <p data-overlay-copy>Auto-Fire is on. Dodge incoming fire and pilot through the gate once it opens.</p>
+                <p class="game-final-stats" data-overlay-stats hidden></p>
                 <div class="game-overlay-actions">
                   <button class="btn" type="button" data-launch-mission>Launch Mission</button>
                   <button class="btn" type="button" data-restart-mission hidden>Restart Mission</button>
@@ -141,7 +149,7 @@
             </div>
           </div>
 
-          <p class="mission-note">Scout drones have 1 HP, weaving raiders have 2 HP, and heavy cruisers have 3 HP and fire back. Each destroyed alien drops a gem.</p>
+          <p class="mission-note">Scout Drones have 2 HP, Interceptor Raiders have 4 HP, and Heavy Cruisers have 7 HP and fire back. Each destroyed alien drops a gem.</p>
         </section>
 
         <section class="resume-sections" id="resume-sections" data-resume-lock aria-labelledby="resume-title" aria-hidden="true" hidden inert>
@@ -169,7 +177,7 @@
                   <span class="resume-date">2026</span>
                   <div>
                     <h4>High school graduation</h4>
-                    <p>Graduated after preparing through DİM, the Digital SAT, and IELTS Academic (6.5).</p>
+                    <p>Graduated after preparing through DİM, the Digital SAT, and IELTS Academic (6.5). Scored <strong>672.6 / 700 on the DİM State University Entrance Exam</strong>.</p>
                   </div>
                 </li>
               </ol>
